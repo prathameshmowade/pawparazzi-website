@@ -244,11 +244,11 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-[25px] md:mt-[50px]">
+          <div className="mt-[25px] flex flex-col md:mt-[50px] xl:gap-[50px]">
             {HOME_SERVICES.map((svc, idx) => (
               <div
                 key={svc.number}
-                className="relative flex flex-col gap-[15px] border-t border-[#86898C] bg-white pb-0 pt-[20px] md:pb-[40px] md:pt-[30px] xl:flex-row xl:items-stretch xl:gap-0 xl:pb-[50px] xl:pt-[50px]"
+                className="relative flex flex-col gap-[15px] border-t border-[#86898C] bg-white pb-0 pt-[20px] md:pb-[40px] md:pt-[30px] xl:sticky xl:top-[82px] xl:flex-row xl:items-stretch xl:gap-0 xl:pb-0 xl:pt-[50px]"
                 style={{ zIndex: idx + 1 }}
               >
                 <div className="xl:w-[19%]">
@@ -259,7 +259,7 @@ export default function HomePage() {
 
                 <div className="flex flex-col justify-between md:px-[30px] xl:min-h-[161px] xl:w-[61%] xl:border-l xl:border-[#86898C] xl:px-[60px]">
                   <div>
-                    <h2 className="text-center font-heading text-[31px] font-medium leading-[1.13] text-[#A3342D] md:text-left md:text-[40px] xl:-mt-[0.6em] xl:text-[47px] xl:leading-[53.11px]">
+                    <h2 className="text-center font-heading text-[31px] font-medium leading-[1.13] text-[#A3342D] md:text-left md:text-[40px] xl:-mt-[0.15em] xl:text-[47px] xl:leading-[53.11px]">
                       {svc.number === "02" ? (
                         <>
                           Professional Pet
