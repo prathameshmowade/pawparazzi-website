@@ -155,7 +155,7 @@ export function ReviewsSection({
               type="button"
               onClick={() => setStartIdx((i) => (i - 1 + total) % total)}
               aria-label="Previous reviews"
-              className="absolute -left-3 top-1/2 flex h-[30px] w-[30px] -translate-y-1/2 items-center justify-center rounded-[15px] bg-white text-black shadow-[0_2px_8px_rgba(0,0,0,0.15)] transition-colors hover:text-[#A3342D]"
+              className="hidden h-[30px] w-[30px] -translate-y-1/2 items-center justify-center rounded-[15px] bg-white text-black shadow-[0_2px_8px_rgba(0,0,0,0.15)] transition-colors hover:text-[#A3342D] md:absolute md:-left-3 md:top-1/2 md:flex"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -163,10 +163,28 @@ export function ReviewsSection({
               type="button"
               onClick={() => setStartIdx((i) => (i + 1) % total)}
               aria-label="Next reviews"
-              className="absolute -right-3 top-1/2 flex h-[30px] w-[30px] -translate-y-1/2 items-center justify-center rounded-[15px] bg-white text-black shadow-[0_2px_8px_rgba(0,0,0,0.15)] transition-colors hover:text-[#A3342D]"
+              className="hidden h-[30px] w-[30px] -translate-y-1/2 items-center justify-center rounded-[15px] bg-white text-black shadow-[0_2px_8px_rgba(0,0,0,0.15)] transition-colors hover:text-[#A3342D] md:absolute md:-right-3 md:top-1/2 md:flex"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
+
+            {/* Mobile Trustindex-style Horizontal Progress Bar */}
+            <div className="mt-4 flex items-center gap-3 md:hidden">
+              <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[#E5E5DC]">
+                <div
+                  className="h-full rounded-full bg-[#86898C] transition-all duration-300"
+                  style={{ width: `${((startIdx + 1) / total) * 100}%` }}
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => setStartIdx((i) => (i + 1) % total)}
+                aria-label="Next review"
+                className="font-sans text-[12px] font-medium text-[#86898C]"
+              >
+                {startIdx + 1}/{total} →
+              </button>
+            </div>
           </div>
         </div>
       </div>

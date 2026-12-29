@@ -17,39 +17,39 @@ export function Footer() {
               />
             </Link>
 
-            <div className="mt-[25px] space-y-[25px] font-sans text-[16px] leading-[26px] text-white lg:mt-[40px] lg:space-y-[30px]">
+            <div className="mt-[25px] space-y-[25px] font-sans text-[15px] leading-[24px] text-white md:text-[16px] md:leading-[26px] lg:mt-[40px] lg:space-y-[30px]">
               {LOCATIONS.slice(0, 2).map((loc) => (
                 <p key={loc.slug}>{loc.address}</p>
               ))}
             </div>
 
-            <div className="mt-[30px] flex items-center gap-[5px]">
+            <div className="mt-[30px] flex items-center justify-center gap-[5px] md:justify-start">
               <a
                 href={SITE_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="flex h-[45px] w-[45px] items-center justify-center rounded-full border border-white text-white transition-colors hover:border-[#F9F9F1] hover:bg-white/10"
+                className="flex h-[50px] w-[50px] items-center justify-center rounded-full border border-white text-white transition-colors hover:border-[#F9F9F1] hover:bg-white/10 lg:h-[45px] lg:w-[45px]"
               >
-                <MessageCircle className="h-[16px] w-[16px]" />
+                <MessageCircle className="h-[18px] w-[18px] lg:h-[16px] lg:w-[16px]" />
               </a>
               <a
                 href={SITE_INFO.instagramHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-[45px] w-[45px] items-center justify-center rounded-full border border-white text-white transition-colors hover:border-[#F9F9F1] hover:bg-white/10"
+                className="flex h-[50px] w-[50px] items-center justify-center rounded-full border border-white text-white transition-colors hover:border-[#F9F9F1] hover:bg-white/10 lg:h-[45px] lg:w-[45px]"
               >
-                <Instagram className="h-[16px] w-[16px]" />
+                <Instagram className="h-[18px] w-[18px] lg:h-[16px] lg:w-[16px]" />
               </a>
               <a
                 href={SITE_INFO.bookingHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Calendar-alt"
-                className="flex h-[45px] w-[45px] items-center justify-center rounded-full border border-white text-white transition-colors hover:border-[#F9F9F1] hover:bg-white/10"
+                className="flex h-[50px] w-[50px] items-center justify-center rounded-full border border-white text-white transition-colors hover:border-[#F9F9F1] hover:bg-white/10 lg:h-[45px] lg:w-[45px]"
               >
-                <Calendar className="h-[16px] w-[16px]" />
+                <Calendar className="h-[18px] w-[18px] lg:h-[16px] lg:w-[16px]" />
               </a>
             </div>
           </div>

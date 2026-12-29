@@ -12,7 +12,7 @@ export function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Pawparazzi on WhatsApp"
-        className="animate-joinchat fixed bottom-[64px] right-5 z-40 flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_6px_18px_rgba(0,0,0,0.2)] transition-transform hover:scale-105 hover:bg-[#1ebe5d] xl:bottom-5"
+        className="animate-joinchat fixed bottom-[62px] right-[14px] z-40 flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_6px_18px_rgba(0,0,0,0.2)] transition-transform hover:scale-105 hover:bg-[#1ebe5d] xl:bottom-5 xl:right-5"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

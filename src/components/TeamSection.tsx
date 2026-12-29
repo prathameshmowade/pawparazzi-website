@@ -27,11 +27,11 @@ export function TeamSection({
           <h2 className="mt-3 font-heading text-[31px] font-medium leading-[1.13] text-[#A3342D] sm:text-[47px] sm:leading-[53.11px]">
             {heading}
           </h2>
-          <p className="mx-auto mt-4 max-w-[960px] font-sans text-[16px] font-normal leading-[26px] text-[#86898C]">
+          <p className="mx-auto mt-4 max-w-[960px] font-sans text-[15px] font-normal leading-[24.375px] text-[#86898C] md:text-[16px] md:leading-[26px]">
             {intro}
           </p>
           {subheading && (
-            <h6 className="mt-6 font-heading text-[19px] font-medium leading-[24.035px] text-black">
+            <h6 className="mt-6 font-heading text-[17px] font-medium leading-[22px] text-black md:text-[19px] md:leading-[24.035px]">
               {subheading}
             </h6>
           )}
@@ -48,7 +48,7 @@ export function TeamSection({
                 />
               </div>
               <div className="text-left">
-                <h6 className="mb-[5px] font-heading text-[19px] font-medium leading-[24.035px] text-black">
+                <h6 className="mb-[5px] font-heading text-[17px] font-medium leading-[22px] text-black md:text-[19px] md:leading-[24.035px]">
                   {member.name}
                 </h6>
                 <p className="font-sans text-[15px] font-normal leading-[18px] text-[#86898C]">
@@ -65,7 +65,7 @@ export function TeamSection({
         </div>
 
         {closingNote && (
-          <p className="mt-10 text-left font-sans text-[16px] font-normal leading-[26px] text-[#86898C]">
+          <p className="mt-10 text-center font-sans text-[15px] font-normal leading-[24.375px] text-[#86898C] md:text-left md:text-[16px] md:leading-[26px]">
             {closingNote}
           </p>
         )}

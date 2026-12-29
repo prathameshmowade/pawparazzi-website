@@ -9,7 +9,11 @@ import { NAV_ITEMS, SITE_INFO } from "@/data/site";
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [expandedMobile, setExpandedMobile] = useState<Record<string, boolean>>({});
+  const [expandedMobile, setExpandedMobile] = useState<Record<string, boolean>>({
+    Services: true,
+    Locations: true,
+    More: true,
+  });
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
@@ -156,7 +160,7 @@ export function Header() {
         </div>
 
         {/* Mobile & Tablet Header (<1280px) */}
-        <div className="flex min-h-[52px] items-center justify-between px-[15px] py-[8px] xl:hidden">
+        <div className="flex h-[68px] items-center justify-between px-[20px] py-[8px] xl:hidden">
           <Link href="/" className="flex shrink-0 items-center" aria-label="Pawparazzi Home">
             <img
               src={SITE_INFO.logoColor}
@@ -170,7 +174,7 @@ export function Header() {
             onClick={() => setMobileOpen(true)}
             aria-label="Toggle Menu"
             aria-expanded={mobileOpen}
-            className="inline-flex h-8 w-8 items-center justify-center text-black transition-colors hover:text-[#A3342D]"
+            className="inline-flex h-[24px] w-[24px] items-center justify-center p-0 text-black transition-colors hover:text-[#A3342D]"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -229,9 +233,6 @@ export function Header() {
         <nav className="mt-[30px] sm:mt-[50px]" aria-label="Mobile navigation">
           <ul className="space-y-[10px]">
             {NAV_ITEMS.map((item) => {
-              const isActive =
-                (item.href !== "#" && pathname === item.href) ||
-                item.children?.some((c) => c.href === pathname);
               const isExpanded = !!expandedMobile[item.label];
 
               return (
@@ -244,7 +245,7 @@ export function Header() {
                             href={item.href}
                             onClick={() => setMobileOpen(false)}
                             className={`py-[5px] font-heading text-[23px] font-medium leading-[1.2em] sm:py-[7px] ${
-                              isActive || isExpanded ? "text-[#A3342D]" : "text-black"
+                              isExpanded ? "text-[#A3342D]" : "text-black"
                             }`}
                           >
                             {item.label}
@@ -254,7 +255,7 @@ export function Header() {
                             type="button"
                             onClick={() => toggleMobileSubmenu(item.label)}
                             className={`py-[5px] text-left font-heading text-[23px] font-medium leading-[1.2em] sm:py-[7px] ${
-                              isActive || isExpanded ? "text-[#A3342D]" : "text-black"
+                              isExpanded ? "text-[#A3342D]" : "text-black"
                             }`}
                           >
                             {item.label}
@@ -311,9 +312,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`block py-[5px] font-heading text-[23px] font-medium leading-[1.2em] sm:py-[7px] ${
-                        isActive ? "text-[#A3342D]" : "text-black hover:text-[#A3342D]"
-                      }`}
+                      className="block py-[5px] font-heading text-[23px] font-medium leading-[1.2em] text-black hover:text-[#A3342D] sm:py-[7px]"
                     >
                       {item.label}
                     </Link>

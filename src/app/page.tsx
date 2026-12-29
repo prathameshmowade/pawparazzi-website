@@ -5,7 +5,6 @@ import {
   Cloud,
   Heart,
   Home,
-  Instagram,
   Leaf,
   MapPin,
   PawPrint,
@@ -22,7 +21,6 @@ import {
   HOME_SERVICES,
   LOCATIONS,
   OTHER_SERVICES,
-  PHOTOGRAPHY_GALLERY,
   PRESS_LOGOS,
   SINGLE_SESSION_PACKAGES,
   SITE_INFO,
@@ -30,6 +28,7 @@ import {
   WHY_PAWPARAZZI,
 } from "@/data/site";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
+import { InstagramFeed } from "@/components/InstagramFeed";
 import { TeamSection } from "@/components/TeamSection";
 import { TransformationsGallery } from "@/components/TransformationsGallery";
 import { ReviewsSection } from "@/components/ReviewsSection";
@@ -71,13 +70,13 @@ export default function HomePage() {
   return (
     <div>
       {/* 1. Hero Section */}
-      <section className="overflow-hidden bg-[#F1E8DB] px-[30px] pb-[50px] pt-[95px] md:pb-0 xl:px-[12vw] xl:pb-[3vw] xl:pt-[9vw]">
+      <section className="overflow-hidden bg-[#F1E8DB] px-[20px] pb-[50px] pt-[95px] md:px-[70px] md:pb-0 xl:px-[12vw] xl:pb-[3vw] xl:pt-[9vw]">
         <div className="grid grid-cols-1 items-center gap-5 md:gap-0 xl:grid-cols-12">
           <div className="xl:col-span-7">
             <h1 className="font-heading text-[37px] font-semibold leading-[1em] tracking-[-0.02em] text-[#A3342D] md:text-[4.4vw] xl:text-[4.6vw]">
               Hyderabad’s Most Loved Pet Supplies Store &amp; Grooming Spa
             </h1>
-            <p className="mt-5 max-w-[612px] font-sans text-[16px] font-normal leading-[26px] text-black">
+            <p className="mt-5 max-w-[612px] font-sans text-[15px] font-normal leading-[24.375px] text-black md:text-[16px] md:leading-[26px]">
               Pawparazzi is a pet supplies and grooming spa in Hyderabad where
               pet owners (pet parents) can find quality pet products and gentle
               grooming in one place. We treat your fur-baby just as we treat our
@@ -85,7 +84,7 @@ export default function HomePage() {
             </p>
 
             {/* Inline Checklist with 12px #A3342D Paw Icons */}
-            <ul className="mt-5 mb-[20px] flex flex-wrap items-center gap-x-[15px] gap-y-2">
+            <ul className="mb-[18px] mt-4 flex flex-wrap items-center gap-x-[15px] gap-y-[2px] md:mb-[20px] md:mt-5 md:gap-y-2">
               {[
                 "10,000+ Happy Pets Served",
                 "Certified Pet Care Professionals",
@@ -93,7 +92,7 @@ export default function HomePage() {
               ].map((item) => (
                 <li
                   key={item}
-                  className="flex items-center gap-[8px] font-sans text-[15px] font-normal text-black"
+                  className="flex items-center gap-[8px] font-sans text-[15px] font-normal leading-[24px] text-black"
                 >
                   <PawPrint className="h-[12px] w-[12px] shrink-0 fill-[#A3342D] text-[#A3342D]" />
                   <span>{item}</span>
@@ -122,7 +121,7 @@ export default function HomePage() {
               className="w-full max-w-[501px] object-contain"
             />
 
-            <div className="absolute right-[14px] top-0 z-10 flex h-[100px] w-[100px] items-center justify-center md:bottom-0 md:right-0 md:top-auto md:mb-[-4vw] md:h-[16vw] md:w-[16vw] xl:bottom-auto xl:right-[-80px] xl:top-[30px] xl:mb-0 xl:mr-[4.5vw] xl:mt-[-3vw] xl:h-[12vw] xl:w-[12vw]">
+            <div className="absolute right-0 top-0 z-10 flex h-[100px] w-[100px] items-center justify-center md:bottom-0 md:right-0 md:top-auto md:mb-[-4vw] md:h-[16vw] md:w-[16vw] xl:bottom-auto xl:right-[-80px] xl:top-[30px] xl:mb-0 xl:mr-[4.5vw] xl:mt-[-3vw] xl:h-[12vw] xl:w-[12vw]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 250.5 250.5"
@@ -159,7 +158,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. Press Logo Strip */}
-      <section className="overflow-hidden bg-white py-[30px]">
+      <section className="my-[30px] h-[45px] overflow-hidden bg-white py-0 md:my-0 md:h-auto md:py-[30px]">
         <div className="animate-marquee items-center gap-[60px] px-8 md:gap-[90px]">
           {[...PRESS_LOGOS, ...PRESS_LOGOS, ...PRESS_LOGOS, ...PRESS_LOGOS].map(
             (logo, idx) => (
@@ -177,11 +176,11 @@ export default function HomePage() {
       {/* 3. Services Offered (with Sticky Card Stacking on Desktop) */}
       <section id="services" className="bg-white pb-[65px] pt-[30px] md:pb-[95px] xl:py-[5vw]">
         <div className="p6-section-px">
-          <div className="text-left">
+          <div className="text-center xl:text-left">
             <h2 className="mb-[15px] font-heading text-[22.23px] font-medium leading-[1.13] text-[#A3342D] md:mb-[22px] md:text-[47px] xl:mb-[28px] xl:text-[5.7vw]">
               Pet Services in Hyderabad Offered at Pawparazzi
             </h2>
-            <p className="font-sans text-[16px] font-normal leading-[26px] text-[#86898C]">
+            <p className="font-sans text-[15px] font-normal leading-[24.375px] text-[#86898C] md:text-[16px] md:leading-[26px]">
               You don’t have to visit multiple places for quality pet care. At
               Pawparazzi, you can find essential pet products and gentle
               grooming services together on a single floor, making it simple and
@@ -189,11 +188,11 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-[30px] md:mt-[50px]">
+          <div className="mt-[25px] md:mt-[50px]">
             {HOME_SERVICES.map((svc, idx) => (
               <div
                 key={svc.number}
-                className="flex flex-col gap-[15px] border-t border-[#86898C] bg-white pb-[40px] pt-[20px] md:pt-[30px] xl:sticky xl:top-[82px] xl:flex-row xl:items-stretch xl:gap-0 xl:pb-[50px] xl:pt-[50px]"
+                className="flex flex-col gap-[15px] border-t border-[#86898C] bg-white pb-0 pt-[20px] md:pb-[40px] md:pt-[30px] xl:sticky xl:top-[82px] xl:flex-row xl:items-stretch xl:gap-0 xl:pb-[50px] xl:pt-[50px]"
                 style={{ zIndex: idx + 1 }}
               >
                 <div className="xl:w-[19%]">
@@ -202,26 +201,26 @@ export default function HomePage() {
                   </h5>
                 </div>
 
-                <div className="flex flex-col justify-between xl:min-h-[161px] xl:w-[61%] xl:border-l xl:border-[#86898C] xl:px-[60px] md:px-[30px]">
+                <div className="flex flex-col justify-between md:px-[30px] xl:min-h-[161px] xl:w-[61%] xl:border-l xl:border-[#86898C] xl:px-[60px]">
                   <div>
                     <h2 className="text-center font-heading text-[31px] font-medium leading-[1.13] text-[#A3342D] md:text-left md:text-[40px] xl:-mt-[0.6em] xl:text-[47px] xl:leading-[53.11px]">
                       {svc.title}
                     </h2>
 
-                    <div className="mt-4 space-y-4 font-sans text-[16px] font-normal leading-[26px] text-[#86898C]">
+                    <div className="mt-4 space-y-4 font-sans text-[15px] font-normal leading-[24.375px] text-[#86898C] md:text-[16px] md:leading-[26px]">
                       {svc.paragraphs.map((p) => (
                         <p key={p}>{p}</p>
                       ))}
                     </div>
 
-                    <p className="mt-5 font-heading text-[16px] font-medium text-black">
+                    <p className="mt-5 font-heading text-[15px] font-medium text-black md:text-[16px]">
                       {svc.listTitle}
                     </p>
                     <ul className="mt-2 space-y-[10px]">
                       {svc.items.map((item) => (
                         <li
                           key={item}
-                          className="flex items-center gap-[8px] font-sans text-[16px] font-normal leading-[26px] text-[#86898C]"
+                          className="flex items-center gap-[8px] font-sans text-[15px] font-normal leading-[24px] text-[#86898C] md:text-[16px] md:leading-[26px]"
                         >
                           <Check className="h-[14px] w-[14px] shrink-0 text-[#A3342D]" />
                           <span>{item}</span>
@@ -229,18 +228,18 @@ export default function HomePage() {
                       ))}
                     </ul>
 
-                    <p className="mt-5 font-sans text-[16px] font-normal leading-[26px] text-[#86898C]">
+                    <p className="mt-5 font-sans text-[15px] font-normal leading-[24.375px] text-[#86898C] md:text-[16px] md:leading-[26px]">
                       <strong className="font-semibold text-black">Best For:</strong>{" "}
                       {svc.bestFor}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-center xl:min-h-[161px] xl:w-[20%] xl:border-l xl:border-[#86898C] xl:px-[60px]">
+                <div className="flex items-center justify-center pb-[25px] md:pb-0 xl:min-h-[161px] xl:w-[20%] xl:border-l xl:border-[#86898C] xl:px-[60px]">
                   <Link
                     href={svc.href}
                     aria-label={`Explore ${svc.title}`}
-                    className="flex h-[52.66px] w-[51px] items-center justify-center rounded-[100px] border border-[#A3342D] bg-[#A3342D] text-white transition-transform duration-200 hover:-rotate-[35deg] hover:bg-[#911B13]"
+                    className="flex h-[52px] w-[50px] items-center justify-center rounded-[100px] border border-[#A3342D] bg-[#A3342D] text-white transition-transform duration-200 hover:-rotate-[35deg] hover:bg-[#911B13] xl:h-[52.66px] xl:w-[51px]"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -260,8 +259,8 @@ export default function HomePage() {
       </section>
 
       {/* 4. Marquee Banner 1 */}
-      <div className="overflow-hidden bg-white py-[30px] md:py-[50px] xl:py-[3vw]">
-        <div className="flex min-h-[65px] items-center md:min-h-[105px] xl:min-h-[165px]">
+      <div className="px-[20px] py-[30px] md:px-0 md:py-[50px] xl:py-[3vw]">
+        <div className="flex min-h-[65px] items-center overflow-hidden bg-white md:min-h-[105px] xl:min-h-[165px]">
           <div className="animate-marquee-slow items-center">
             {[0, 1, 2, 3].map((idx) => (
               <span key={idx} className="p6-marquee-text">
@@ -295,7 +294,7 @@ export default function HomePage() {
               aria-hidden="true"
             />
 
-            <div className="grid grid-cols-1 gap-[30px] xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-[22px] md:gap-[30px] xl:grid-cols-3">
               {STEPS_3.map((item, idx) => {
                 const Icon = STEP_ICONS[idx] || Calendar;
                 const isLast = idx === STEPS_3.length - 1;
@@ -307,7 +306,7 @@ export default function HomePage() {
                     {/* Vertical connecting line between steps on Mobile/Tablet (<1280px) */}
                     {!isLast && (
                       <div
-                        className="pointer-events-none absolute bottom-[-30px] left-[29.5px] top-[60px] w-[1px] bg-[#A3342D] xl:hidden"
+                        className="pointer-events-none absolute bottom-[-22px] left-[29.5px] top-[60px] w-[1px] bg-[#A3342D] md:bottom-[-30px] xl:hidden"
                         aria-hidden="true"
                       />
                     )}
@@ -315,10 +314,10 @@ export default function HomePage() {
                       <Icon className="h-[24px] w-[24px]" />
                     </div>
                     <div>
-                      <h5 className="font-heading text-[23px] font-medium leading-[27.945px] text-black">
+                      <h5 className="font-heading text-[19px] font-medium leading-[23px] text-black md:text-[23px] md:leading-[27.945px]">
                         {item.step}
                       </h5>
-                      <p className="mt-2 font-sans text-[16px] font-normal leading-[26px] text-[#86898C]">
+                      <p className="mt-2 font-sans text-[15px] font-normal leading-[24.375px] text-[#86898C] md:text-[16px] md:leading-[26px]">
                         {item.description}
                       </p>
                     </div>
@@ -376,7 +375,7 @@ export default function HomePage() {
                   <h5 className="mb-[10px] font-heading text-[17px] font-medium leading-[1.265em] text-white md:mb-[13px] md:text-[18px] xl:mb-[15px] xl:text-[19px]">
                     {feat.title}
                   </h5>
-                  <p className="font-sans text-[16px] font-normal leading-[26px] text-white">
+                  <p className="font-sans text-[15px] font-normal leading-[24.375px] text-white md:text-[16px] md:leading-[26px]">
                     {feat.description}
                   </p>
                 </div>
@@ -388,7 +387,7 @@ export default function HomePage() {
 
       {/* 10. Full Grooming & Add Ons Card (1290px max width) */}
       <section className="bg-white py-[65px] md:py-[95px] xl:py-[150px]">
-        <div className="mx-auto max-w-[1290px] px-[30px] md:px-[70px] xl:px-0">
+        <div className="mx-auto max-w-[1290px] px-[20px] md:px-[70px] xl:px-0">
           <div className="min-h-[420px] overflow-hidden rounded-[16px] border-[0.5px] border-[#86898C] bg-white xl:min-h-[496px]">
             {/* Red Card Header */}
             <div className="rounded-t-[16px] bg-[#A3342D] px-[25px] py-[40px]">
@@ -459,24 +458,24 @@ export default function HomePage() {
                 key={loc.slug}
                 className="flex flex-col justify-between gap-[15px] border-t border-[#86898C] py-[20px] md:py-[30px] xl:flex-row xl:items-center xl:py-[45px]"
               >
-                <h3 className="font-heading text-[28px] font-medium leading-[39.025px] text-black xl:w-[270px] xl:text-[35px]">
+                <h3 className="font-heading text-[24px] font-medium leading-[29px] text-black md:text-[28px] xl:w-[270px] xl:text-[35px] xl:leading-[39.025px]">
                   {loc.name}
                 </h3>
-                <p className="flex items-start gap-2 font-sans text-[16px] font-normal leading-[26px] text-black xl:w-[220px]">
+                <p className="flex items-start gap-2 font-sans text-[15px] font-normal leading-[24.375px] text-black md:text-[16px] md:leading-[26px] xl:w-[220px]">
                   <MapPin className="mt-1 h-[14px] w-[14px] shrink-0 text-black" />
                   <span>{loc.shortAddress}</span>
                 </p>
                 <a
                   href={SITE_INFO.phoneHref}
-                  className="flex items-center gap-2 font-heading text-[16px] font-medium leading-[24px] text-black transition-colors duration-300 hover:text-[#A3342D] xl:w-[210px]"
+                  className="inline-flex items-center gap-2 font-heading text-[15px] font-medium leading-[24px] text-black transition-colors duration-300 hover:text-[#A3342D] md:text-[16px] xl:w-[210px]"
                 >
                   <Phone className="h-[14px] w-[14px] shrink-0" />
                   <span>{loc.phone}</span>
                 </a>
-                <div className="xl:flex xl:justify-end">
+                <div className="self-start xl:flex xl:self-auto xl:justify-end">
                   <Link
                     href={loc.href}
-                    className="inline-flex flex-row-reverse items-center gap-[10px] font-heading text-[16px] font-medium text-black transition-colors duration-300 hover:text-[#A3342D]"
+                    className="inline-flex w-auto flex-row-reverse items-center gap-[10px] font-heading text-[15px] font-medium text-black transition-colors duration-300 hover:text-[#A3342D] md:text-[16px]"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -501,7 +500,7 @@ export default function HomePage() {
       <section className="bg-white py-[50px] xl:py-[5vw]">
         <div className="p6-section-px">
           <div className="text-center">
-            <p className="font-sans text-[16px] font-normal leading-[26px] text-[#A3342D]">
+            <p className="font-sans text-[15px] font-normal leading-[24px] text-[#A3342D] md:text-[16px] md:leading-[26px]">
               Real pets. Real transformations. Real smiles.
             </p>
             <h2 className="mb-[30px] mt-2 font-heading text-[31px] font-medium leading-[1.13] text-[#A3342D] sm:mb-[40px] sm:text-[47px] sm:leading-[53.11px] xl:mb-[55px]">
@@ -509,51 +508,9 @@ export default function HomePage() {
             </h2>
           </div>
 
-          {/* Trustindex Instagram Profile Header */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border border-[#E5E5DC] bg-white p-4">
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#A3342D] text-white">
-                <Instagram className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="font-sans text-[15px] font-semibold text-black">
-                  pawparazzipetstore
-                </p>
-                <p className="font-sans text-[13px] text-[#86898C]">
-                  37 posts &nbsp;·&nbsp; 391 followers
-                </p>
-              </div>
-            </div>
-            <a
-              href={SITE_INFO.instagramHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-[4px] bg-[#0095F6] px-4 py-1.5 font-sans text-[14px] font-semibold text-white transition-opacity hover:opacity-90"
-            >
-              Follow
-            </a>
-          </div>
+          <InstagramFeed />
 
-          {/* Sharp-Corner Photo Grid matching Trustindex Feed */}
-          <div className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
-            {PHOTOGRAPHY_GALLERY.slice(0, 8).map((photo) => (
-              <a
-                key={photo.src}
-                href={SITE_INFO.instagramHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative aspect-square overflow-hidden bg-[#F1E8DB]"
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </a>
-            ))}
-          </div>
-
-          <h6 className="mt-6 text-center font-heading text-[19px] font-medium leading-[24px] text-black">
+          <h6 className="mt-6 text-center font-heading text-[15px] font-medium leading-[24px] text-black md:text-[19px]">
             Want your pet featured here?{" "}
             <a
               href={SITE_INFO.instagramHref}
@@ -568,8 +525,8 @@ export default function HomePage() {
       </section>
 
       {/* 13. Marquee Banner 2 */}
-      <div className="overflow-hidden bg-white py-[50px] xl:py-[3vw]">
-        <div className="flex min-h-[65px] items-center md:min-h-[105px] xl:min-h-[165px]">
+      <div className="px-[20px] py-[50px] md:px-0 xl:py-[3vw]">
+        <div className="flex min-h-[65px] items-center overflow-hidden bg-white md:min-h-[105px] xl:min-h-[165px]">
           <div className="animate-marquee-slow items-center">
             {[0, 1, 2, 3].map((idx) => (
               <span key={idx} className="p6-marquee-text">
@@ -669,7 +626,7 @@ export default function HomePage() {
             </div>
 
             <div className="mt-6">
-              <h5 className="font-heading text-[20px] font-medium text-[#A3342D]">
+              <h5 className="font-heading text-[19px] font-medium text-[#A3342D]">
                 Each Session Includes
               </h5>
               <ul className="mt-3 space-y-2.5">
@@ -688,7 +645,7 @@ export default function HomePage() {
 
           {/* Other Services Table (All Viewports) */}
           <div className="mt-[30px] xl:mt-[50px]">
-            <h5 className="pb-[20px] font-heading text-[23px] font-medium leading-[27.945px] text-[#A3342D]">
+            <h5 className="pb-[20px] font-heading text-[19px] font-medium leading-[24px] text-[#A3342D] md:text-[23px] md:leading-[27.945px]">
               Other Services
             </h5>
 
@@ -735,15 +692,15 @@ export default function HomePage() {
               ))}
 
               {/* Bottom De-Matting & Enquire Row */}
-              <div className="py-[20px] text-center">
-                <h6 className="pb-[10px] pt-[4px] font-heading text-[19px] font-medium text-[#A3342D]">
+              <div className="py-[16px] text-left md:py-[20px] md:text-center">
+                <h6 className="pb-[6px] pt-[4px] font-heading text-[15px] font-medium text-[#A3342D] md:pb-[10px] md:text-[19px]">
                   De-Matting &amp; De-Shedding services are available
                 </h6>
                 <a
                   href={SITE_INFO.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block pb-[10px] font-heading text-[19px] font-medium text-[#A3342D] underline underline-offset-4 hover:text-[#911B13]"
+                  className="inline-block font-heading text-[17px] font-medium text-[#A3342D] underline underline-offset-4 hover:text-[#911B13] md:pb-[10px] md:text-[19px]"
                 >
                   Enquire Now
                 </a>

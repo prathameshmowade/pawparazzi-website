@@ -20,20 +20,27 @@ body {
   background-color: #ffffff;
   color: #86898C;
   font-family: var(--font-inter), system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 26px;
+  line-height: 24.375px;
   -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 16px;
+    line-height: 26px;
+  }
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-kumbh), system-ui, sans-serif;
 }
 
-/* Standard page inner container matching p6ventures.com 12vw desktop / 30px mobile padding */
+/* Standard page inner container matching p6ventures.com 20px mobile / 70px tablet / 12vw desktop */
 .p6-section-px {
-  padding-left: 30px;
-  padding-right: 30px;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
 @media (min-width: 768px) {
@@ -124,14 +131,14 @@ h1, h2, h3, h4, h5, h6 {
 .p6-corner-ribbon {
   position: absolute;
   top: 20px;
-  left: -135px;
+  left: -134px;
   width: 337px;
   height: 26px;
   line-height: 26px;
   background-color: #FBCBA4;
   color: #A3342D;
   font-family: var(--font-kumbh), system-ui, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-align: center;
