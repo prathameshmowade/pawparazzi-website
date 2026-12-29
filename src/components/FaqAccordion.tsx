@@ -1,41 +1,66 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
 import { FAQS } from "@/data/site";
 
 export function FaqAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="mx-auto max-w-[630px] space-y-3">
+    <div className="mx-auto max-w-[630px] space-y-[10px]">
       {FAQS.map((faq, idx) => {
         const isOpen = openIndex === idx;
         return (
           <div
             key={faq.question}
-            className={`overflow-hidden rounded-[10px] border border-[#FBCBA4] transition-colors ${
-              isOpen ? "bg-[#F1E8DB]" : "bg-white"
-            }`}
+            className="overflow-hidden rounded-[10px] border border-[#FBCBA4] bg-white shadow-[0_0_6px_-1px_rgba(0,0,0,0.5)]"
           >
             <button
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 px-[16px] py-[13px] text-left font-heading text-[17px] font-bold leading-[19px] text-[#A3342D] md:px-[20px] md:py-[18px] md:text-[19px]"
+              className={`flex w-full items-center justify-between gap-4 px-[16px] py-[13px] text-left font-heading text-[17px] font-bold leading-[19px] text-[#A3342D] transition-colors duration-200 md:px-[18px] md:py-[15px] xl:px-[20px] xl:py-[18px] xl:text-[19px] ${
+                isOpen ? "bg-[#F1E8DB]" : "bg-white"
+              }`}
             >
               <span>{faq.question}</span>
-              <ChevronDown
-                className={`h-4 w-4 shrink-0 text-[#A3342D] transition-transform duration-200 ${
-                  isOpen ? "rotate-180" : ""
-                }`}
-              />
+              <span className="ml-[30px] shrink-0 text-[#A3342D]" aria-hidden="true">
+                {isOpen ? (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 11 11"
+                    width="11"
+                    height="11"
+                    fill="currentColor"
+                  >
+                    <rect y="4.7" width="11" height="1.6" />
+                  </svg>
+                ) : (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 11 11"
+                    width="11"
+                    height="11"
+                    fill="currentColor"
+                  >
+                    <rect y="4.7" width="11" height="1.6" />
+                    <rect x="4.7" width="1.6" height="11" />
+                  </svg>
+                )}
+              </span>
             </button>
-            {isOpen && (
-              <div className="px-[16px] pb-[15px] font-sans text-[16px] font-normal leading-[26px] text-[#86898C] md:px-[20px] md:pb-[20px]">
-                {faq.answer}
+
+            <div
+              className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="bg-[#F1E8DB] px-[16px] pb-[16px] font-sans text-[15px] font-normal leading-[24px] text-black md:px-[20px] md:pb-[20px] xl:px-[20px] xl:pb-[20px] xl:pr-[60px]">
+                  {faq.answer}
+                </div>
               </div>
-            )}
+            </div>
           </div>
         );
       })}

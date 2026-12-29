@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Calendar, Instagram, MessageCircle } from "lucide-react";
+import { Calendar, Instagram, Mail, MessageCircle, Phone } from "lucide-react";
 import { LOCATIONS, SITE_INFO } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="bg-[#A3342D] pt-[65px] text-white lg:pt-[100px]">
+    <footer className="bg-[#A3342D] pb-[54px] pt-[60px] text-white md:pb-0 lg:pt-[100px]">
       <div className="p6-section-px">
         <div className="flex flex-col justify-between gap-12 lg:flex-row lg:gap-10">
           {/* Left Column: Brand Logo, Addresses, Social Circles */}
@@ -13,54 +13,54 @@ export function Footer() {
               <img
                 src={SITE_INFO.logoWhite}
                 alt="Pawparazzi"
-                className="h-[44px] w-auto"
+                className="h-[40px] w-auto lg:h-[45px]"
               />
             </Link>
 
-            <div className="mt-7 space-y-4 font-sans text-[16px] leading-[26px] text-white/95">
+            <div className="mt-[25px] space-y-[25px] font-sans text-[16px] leading-[26px] text-white lg:mt-[40px] lg:space-y-[30px]">
               {LOCATIONS.slice(0, 2).map((loc) => (
                 <p key={loc.slug}>{loc.address}</p>
               ))}
             </div>
 
-            <div className="mt-7 flex items-center gap-3">
+            <div className="mt-[30px] flex items-center gap-[5px]">
               <a
                 href={SITE_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="flex h-[44px] w-[44px] items-center justify-center rounded-full border border-white text-white transition-colors hover:bg-white hover:text-[#A3342D]"
+                className="flex h-[45px] w-[45px] items-center justify-center rounded-full border border-white text-white transition-colors hover:border-[#F9F9F1] hover:bg-white/10"
               >
-                <MessageCircle className="h-4 w-4" />
+                <MessageCircle className="h-[16px] w-[16px]" />
               </a>
               <a
                 href={SITE_INFO.instagramHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-[44px] w-[44px] items-center justify-center rounded-full border border-white text-white transition-colors hover:bg-white hover:text-[#A3342D]"
+                className="flex h-[45px] w-[45px] items-center justify-center rounded-full border border-white text-white transition-colors hover:border-[#F9F9F1] hover:bg-white/10"
               >
-                <Instagram className="h-4 w-4" />
+                <Instagram className="h-[16px] w-[16px]" />
               </a>
               <a
                 href={SITE_INFO.bookingHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Calendar-alt"
-                className="flex h-[44px] w-[44px] items-center justify-center rounded-full border border-white text-white transition-colors hover:bg-white hover:text-[#A3342D]"
+                className="flex h-[45px] w-[45px] items-center justify-center rounded-full border border-white text-white transition-colors hover:border-[#F9F9F1] hover:bg-white/10"
               >
-                <Calendar className="h-4 w-4" />
+                <Calendar className="h-[16px] w-[16px]" />
               </a>
             </div>
           </div>
 
           {/* Right Columns: Links, Service (2-col on mobile), Contact */}
-          <div className="grid w-full grid-cols-2 gap-8 md:grid-cols-3 lg:w-[56%]">
+          <div className="grid w-full grid-cols-2 gap-8 md:grid-cols-[1fr_1fr_1.45fr] lg:w-[56%]">
             <div>
-              <h6 className="font-heading text-[19px] font-medium leading-[24.035px] text-white">
+              <h6 className="mb-[15px] font-heading text-[19px] font-medium leading-[24.035px] text-white lg:mb-[25px]">
                 Links
               </h6>
-              <ul className="mt-4 space-y-1">
+              <ul>
                 {[
                   { label: "Home", href: "/" },
                   { label: "Services", href: "/services" },
@@ -72,7 +72,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="block py-[5px] font-heading text-[16px] font-medium leading-[24px] text-white transition-colors hover:text-[#FBCBA4]"
+                      className="block py-[7px] font-heading text-[16px] font-medium leading-[24px] text-white transition-colors hover:text-[#F9F9F1]"
                     >
                       {link.label}
                     </Link>
@@ -82,10 +82,10 @@ export function Footer() {
             </div>
 
             <div>
-              <h6 className="font-heading text-[19px] font-medium leading-[24.035px] text-white">
+              <h6 className="mb-[15px] font-heading text-[19px] font-medium leading-[24.035px] text-white lg:mb-[25px]">
                 Service
               </h6>
-              <ul className="mt-4 space-y-1">
+              <ul>
                 {[
                   { label: "Pet Photography", href: "/pet-photography" },
                   { label: "Pet Grooming", href: "/pet-grooming" },
@@ -96,7 +96,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="block py-[5px] font-heading text-[16px] font-medium leading-[24px] text-white transition-colors hover:text-[#FBCBA4]"
+                      className="block py-[7px] font-heading text-[16px] font-medium leading-[24px] text-white transition-colors hover:text-[#F9F9F1]"
                     >
                       {link.label}
                     </Link>
@@ -106,26 +106,28 @@ export function Footer() {
             </div>
 
             <div className="col-span-2 md:col-span-1">
-              <h6 className="font-heading text-[19px] font-medium leading-[24.035px] text-white">
+              <h6 className="mb-[15px] font-heading text-[19px] font-medium leading-[24.035px] text-white lg:mb-[25px]">
                 Contact
               </h6>
-              <ul className="mt-4 space-y-1">
+              <ul className="space-y-[12px]">
                 {SITE_INFO.emails.map((email) => (
                   <li key={email}>
                     <a
                       href={`mailto:${email}`}
-                      className="block break-all py-[5px] font-heading text-[16px] font-medium leading-[24px] text-white transition-colors hover:text-[#FBCBA4]"
+                      className="flex items-center gap-2.5 whitespace-nowrap font-heading text-[16px] font-medium leading-[24px] text-white transition-colors hover:text-[#F9F9F1]"
                     >
-                      {email}
+                      <Mail className="h-[14px] w-[14px] shrink-0" />
+                      <span>{email}</span>
                     </a>
                   </li>
                 ))}
                 <li>
                   <a
                     href={SITE_INFO.phoneHref}
-                    className="block py-[5px] font-heading text-[16px] font-medium leading-[24px] text-white transition-colors hover:text-[#FBCBA4]"
+                    className="flex items-center gap-2.5 font-heading text-[16px] font-medium leading-[24px] text-white transition-colors hover:text-[#F9F9F1]"
                   >
-                    {SITE_INFO.phoneDisplay}
+                    <Phone className="h-[14px] w-[14px] shrink-0" />
+                    <span>{SITE_INFO.phoneDisplay}</span>
                   </a>
                 </li>
               </ul>
@@ -134,7 +136,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-12 border-t border-white py-[30px] text-center font-sans text-[15px] text-white/95 sm:text-left">
+        <div className="mt-[40px] border-t border-white py-[20px] font-sans text-[15px] leading-[1.4em] text-white lg:mt-[90px] lg:py-[30px]">
           <p>
             © 2026. Made with ♥︎ by{" "}
             <a

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { TRANSFORMATION_IMAGES } from "@/data/site";
 
@@ -12,7 +12,16 @@ export function TransformationsGallery({
   heading = "Real pets. Real transformations.",
 }: TransformationsGalleryProps) {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const total = TRANSFORMATION_IMAGES.length;
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => {
+      setIndex((i) => (i + 1) % total);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [paused, total]);
 
   function prev() {
     setIndex((i) => (i - 1 + total) % total);
@@ -27,36 +36,37 @@ export function TransformationsGallery({
   );
 
   return (
-    <section className="bg-white py-[60px] lg:py-[100px]">
-      <div className="p6-section-px">
-        <h2 className="font-heading text-[14px] font-medium uppercase leading-[14px] tracking-[1px] text-[#A3342D]">
+    <section className="bg-white py-[50px] lg:py-[5vw]">
+      <div className="p6-section-px text-center">
+        <h2 className="mb-[10px] font-heading text-[13px] font-medium uppercase leading-[1em] tracking-[1px] text-[#A3342D] md:mb-[15px] md:text-[14px]">
           RESULTS &amp; MOMENTS
         </h2>
-        <h2 className="mt-3 font-heading text-[31px] font-medium leading-[1.13] text-[#A3342D] sm:text-[47px] sm:leading-[53.11px]">
+        <h2 className="font-heading text-[31px] font-medium leading-[1.13] text-[#A3342D] sm:text-[47px] sm:leading-[53.11px]">
           {heading}
         </h2>
 
         {/* Carousel Track */}
-        <div className="relative mt-10">
-          {/* Desktop: 3 portrait slides visible */}
+        <div
+          className="relative mt-8"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          {/* Desktop: 3 sharp-corner portrait slides (351x527 ratio) */}
           <div className="hidden grid-cols-3 gap-[30px] md:grid">
             {desktopSlides.map((img, idx) => (
-              <div
-                key={`${img.src}-${idx}`}
-                className="aspect-[2/3] overflow-hidden rounded-[12px] bg-[#F1E8DB]"
-              >
+              <div key={`${img.src}-${idx}`} className="aspect-[2/3] overflow-hidden">
                 <img
                   src={img.src}
                   alt={img.alt}
-                  className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                  className="h-full w-full object-cover transition-opacity duration-500"
                 />
               </div>
             ))}
           </div>
 
-          {/* Mobile: 1 portrait slide visible */}
+          {/* Mobile: 1 sharp-corner portrait slide */}
           <div className="md:hidden">
-            <div className="aspect-[2/3] overflow-hidden rounded-[12px] bg-[#F1E8DB]">
+            <div className="aspect-[2/3] overflow-hidden">
               <img
                 src={TRANSFORMATION_IMAGES[index].src}
                 alt={TRANSFORMATION_IMAGES[index].alt}
@@ -65,35 +75,35 @@ export function TransformationsGallery({
             </div>
           </div>
 
-          {/* Arrows */}
+          {/* Translucent Light Gray Arrows matching Elementor Swiper */}
           <button
             type="button"
             onClick={prev}
             aria-label="Previous slide"
-            className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-md transition-colors hover:bg-[#A3342D] hover:text-white"
+            className="absolute left-2 top-1/2 -translate-y-1/2 p-1 text-white/90 drop-shadow transition-opacity hover:opacity-100"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="h-[25px] w-[25px]" />
           </button>
           <button
             type="button"
             onClick={next}
             aria-label="Next slide"
-            className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-md transition-colors hover:bg-[#A3342D] hover:text-white"
+            className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-white/90 drop-shadow transition-opacity hover:opacity-100"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-[25px] w-[25px]" />
           </button>
         </div>
 
-        {/* Pagination Dots */}
-        <div className="mt-6 flex items-center justify-center gap-2">
+        {/* Small 6px Black Pagination Dots */}
+        <div className="mt-4 flex items-center justify-center gap-2">
           {TRANSFORMATION_IMAGES.map((img, dotIdx) => (
             <button
               key={img.src}
               type="button"
               onClick={() => setIndex(dotIdx)}
               aria-label={`Go to slide ${dotIdx + 1}`}
-              className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                index === dotIdx ? "bg-[#A3342D]" : "bg-[#E5E5DC]"
+              className={`h-[6px] w-[6px] rounded-full transition-opacity ${
+                index === dotIdx ? "bg-black opacity-100" : "bg-black opacity-20"
               }`}
             />
           ))}

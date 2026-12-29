@@ -18,16 +18,16 @@ export function TeamSection({
   showBio = false,
 }: TeamSectionProps) {
   return (
-    <section className="bg-white py-[65px] lg:py-[110px]">
+    <section className="bg-white py-[50px] lg:py-[5vw]">
       <div className="p6-section-px">
-        <div className="max-w-[820px]">
-          <h6 className="font-heading text-[14px] font-medium uppercase leading-[14px] tracking-[1px] text-[#A3342D]">
+        <div className="text-center">
+          <h6 className="font-heading text-[13px] font-medium uppercase leading-[1em] tracking-[1px] text-[#A3342D] md:text-[14px]">
             {eyebrow}
           </h6>
           <h2 className="mt-3 font-heading text-[31px] font-medium leading-[1.13] text-[#A3342D] sm:text-[47px] sm:leading-[53.11px]">
             {heading}
           </h2>
-          <p className="mt-4 font-sans text-[16px] font-normal leading-[26px] text-[#86898C]">
+          <p className="mx-auto mt-4 max-w-[960px] font-sans text-[16px] font-normal leading-[26px] text-[#86898C]">
             {intro}
           </p>
           {subheading && (
@@ -40,18 +40,18 @@ export function TeamSection({
         <div className="mt-10 grid grid-cols-1 gap-[30px] md:grid-cols-2 xl:grid-cols-3">
           {TEAM_MEMBERS.map((member) => (
             <div key={member.name} className="group">
-              <div className="aspect-[4/5] w-full overflow-hidden rounded-[12px] bg-[#F1E8DB]">
+              <div className="mb-[15px] aspect-[4/5] w-full overflow-hidden rounded-[10px] md:mb-[20px] xl:mb-[30px]">
                 <img
                   src={member.image}
                   alt={member.name}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="h-full w-full rounded-[10px] object-cover transition-transform duration-[350ms] ease-out group-hover:scale-[1.03]"
                 />
               </div>
-              <div className="mt-4">
-                <h6 className="font-heading text-[19px] font-medium leading-[24.035px] text-black">
+              <div className="text-left">
+                <h6 className="mb-[5px] font-heading text-[19px] font-medium leading-[24.035px] text-black">
                   {member.name}
                 </h6>
-                <p className="mt-1 font-sans text-[15px] font-normal leading-[18px] text-[#86898C]">
+                <p className="font-sans text-[15px] font-normal leading-[18px] text-[#86898C]">
                   {member.role}
                 </p>
                 {showBio && (
@@ -65,7 +65,7 @@ export function TeamSection({
         </div>
 
         {closingNote && (
-          <p className="mt-10 font-sans text-[16px] font-normal leading-[26px] text-[#86898C]">
+          <p className="mt-10 text-left font-sans text-[16px] font-normal leading-[26px] text-[#86898C]">
             {closingNote}
           </p>
         )}

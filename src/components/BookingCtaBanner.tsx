@@ -1,3 +1,4 @@
+import { Calendar } from "lucide-react";
 import { SITE_INFO } from "@/data/site";
 
 interface BookingCtaBannerProps {
@@ -17,7 +18,7 @@ export function BookingCtaBanner({
 }: BookingCtaBannerProps) {
   return (
     <section
-      className="relative flex min-h-[340px] items-center justify-center bg-cover bg-center py-20 lg:min-h-[40vw]"
+      className="relative flex min-h-[320px] items-center justify-center bg-cover bg-center py-16 lg:min-h-[40vw]"
       style={{ backgroundImage: `url('${backgroundImage}')` }}
     >
       <div className="absolute inset-0 bg-black/50" />
@@ -25,17 +26,18 @@ export function BookingCtaBanner({
         <h2 className="mx-auto max-w-[920px] font-heading text-[36px] font-medium leading-[39.78px] tracking-[-1.14px] text-white lg:text-[57px] lg:leading-[62.985px]">
           {heading}
         </h2>
-        <p className="mt-4 font-sans text-[16px] font-normal leading-[26px] text-white">
+        <p className="mx-auto mt-6 max-w-[700px] font-sans text-[16px] font-normal leading-[26px] text-white">
           {subtitle}
         </p>
-        <div className="mt-8">
+        <div className="mt-7">
           <a
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block rounded-[10px] bg-[#A3342D] px-[40px] py-[18px] font-heading text-[16px] font-medium leading-[19px] text-white transition-colors hover:bg-[#911B13]"
+            className="inline-flex items-center gap-3 rounded-[10px] bg-[#A3342D] px-[40px] py-[18px] font-heading text-[16px] font-medium leading-[19px] text-white transition-colors hover:bg-[#911B13]"
           >
-            {buttonText}
+            <Calendar className="h-4 w-4" />
+            <span>{buttonText}</span>
           </a>
         </div>
       </div>

@@ -16,7 +16,7 @@ export function ReviewsSection({
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const total = GOOGLE_REVIEWS.length;
 
-  const visibleDesktop = [0, 1, 2, 3].map(
+  const visibleDesktop = [0, 1, 2].map(
     (offset) => GOOGLE_REVIEWS[(startIdx + offset) % total]
   );
 
@@ -29,26 +29,62 @@ export function ReviewsSection({
     return (
       <article
         key={rev.author}
-        className="flex flex-col justify-between rounded-[12px] border border-[#E5E5DC] bg-[#F9F9F1] p-5"
+        className="flex flex-col justify-between rounded-[12px] bg-white p-[20px] shadow-[1px_4px_10px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.05)] transition-transform duration-300 hover:-translate-y-0.5"
       >
         <div>
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#A3342D] font-heading text-sm font-bold text-white uppercase">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex items-center gap-3">
+              <div className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-[30px] bg-[#A3342D] font-heading text-[15px] font-bold uppercase text-white">
                 {rev.author.charAt(0)}
               </div>
               <div>
-                <p className="font-heading text-[14px] font-semibold leading-tight text-black">
+                <p className="font-sans text-[14px] font-semibold leading-tight text-black">
                   {rev.author}
                 </p>
-                <div className="mt-1 flex items-center gap-0.5 text-[#F6BB06]">
-                  {Array.from({ length: rev.rating }).map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                  ))}
-                </div>
+                <p className="mt-0.5 font-sans text-[11px] text-[#86898C]">
+                  Google Review
+                </p>
               </div>
             </div>
-            <span className="font-heading text-xs font-bold text-[#4285F4]">G</span>
+            {/* Google G Icon */}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+            >
+              <path
+                fill="#4285F4"
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+              />
+            </svg>
+          </div>
+
+          <div className="mt-3 flex items-center gap-1.5">
+            <div className="flex items-center gap-0.5 text-[#F6BB06]">
+              {Array.from({ length: rev.rating }).map((_, i) => (
+                <Star key={i} className="h-[15px] w-[15px] fill-current" />
+              ))}
+            </div>
+            <span
+              className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#4285F4] text-[10px] font-bold text-white"
+              title="Verified"
+            >
+              ✓
+            </span>
           </div>
 
           <p className="mt-3 font-sans text-[14px] leading-[22px] text-[#333333]">
@@ -62,7 +98,7 @@ export function ReviewsSection({
             onClick={() =>
               setExpanded((prev) => ({ ...prev, [rev.author]: !prev[rev.author] }))
             }
-            className="mt-2 self-start font-sans text-[13px] font-medium text-[#86898C] hover:text-[#A3342D]"
+            className="mt-2 self-start font-sans text-[13px] font-medium text-[#86898C] hover:text-black"
           >
             {isOpen ? "Hide" : "Read more"}
           </button>
@@ -72,43 +108,54 @@ export function ReviewsSection({
   }
 
   return (
-    <section className="bg-white py-[60px] lg:py-[100px]">
+    <section className="bg-white py-[50px] lg:py-[5vw]">
       <div className="p6-section-px">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-          <h2 className="font-heading text-[31px] font-medium leading-[1.13] text-[#A3342D] sm:text-[47px] sm:leading-[53.11px]">
-            {heading}
-          </h2>
+        <h2 className="mb-[30px] text-center font-heading text-[31px] font-medium leading-[1.13] text-[#A3342D] sm:mb-[40px] sm:text-[47px] sm:leading-[53.11px] xl:mb-[55px]">
+          {heading}
+        </h2>
 
-          <div className="flex items-center gap-3 rounded-xl border border-[#E5E5DC] bg-[#F9F9F1] px-4 py-2.5">
-            <span className="font-heading text-[15px] font-bold text-black">
+        {/* Trustindex 2-Column Layout: Left Summary + Right Cards Carousel */}
+        <div className="flex flex-col items-center gap-8 xl:flex-row xl:items-center">
+          {/* Left Summary */}
+          <div className="flex shrink-0 flex-col items-center text-center xl:w-[190px]">
+            <p className="font-sans text-[24px] font-bold tracking-wide text-black">
               EXCELLENT
-            </span>
-            <div className="flex items-center gap-0.5 text-[#F6BB06]">
+            </p>
+            <div className="mt-2 flex items-center gap-1 text-[#F6BB06]">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-current" />
+                <Star key={i} className="h-[22px] w-[22px] fill-current" />
               ))}
             </div>
-            <span className="font-sans text-[13px] text-[#86898C]">
-              Based on <strong className="text-black">61 reviews</strong>
-            </span>
-          </div>
-        </div>
-
-        {/* Desktop 4-col view + Mobile 1-col view */}
-        <div className="relative mt-8">
-          <div className="hidden grid-cols-4 gap-4 xl:grid">
-            {visibleDesktop.map((rev) => renderCard(rev))}
-          </div>
-          <div className="grid grid-cols-1 gap-4 xl:hidden">
-            {renderCard(GOOGLE_REVIEWS[startIdx])}
+            <p className="mt-2 font-sans text-[14px] text-[#333333]">
+              Based on <strong>61 reviews</strong>
+            </p>
+            <div className="mt-2 font-sans text-[18px] font-semibold tracking-tight">
+              <span className="text-[#4285F4]">G</span>
+              <span className="text-[#EA4335]">o</span>
+              <span className="text-[#FBBC05]">o</span>
+              <span className="text-[#4285F4]">g</span>
+              <span className="text-[#34A853]">l</span>
+              <span className="text-[#EA4335]">e</span>
+            </div>
           </div>
 
-          <div className="mt-6 flex items-center justify-end gap-2">
+          {/* Right Carousel */}
+          <div className="relative w-full flex-1">
+            <div className="hidden grid-cols-3 gap-5 xl:grid">
+              {visibleDesktop.map((rev) => renderCard(rev))}
+            </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:hidden">
+              {renderCard(GOOGLE_REVIEWS[startIdx])}
+              <div className="hidden md:block">
+                {renderCard(GOOGLE_REVIEWS[(startIdx + 1) % total])}
+              </div>
+            </div>
+
             <button
               type="button"
               onClick={() => setStartIdx((i) => (i - 1 + total) % total)}
               aria-label="Previous reviews"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E5DC] text-black transition-colors hover:border-[#A3342D] hover:text-[#A3342D]"
+              className="absolute -left-3 top-1/2 flex h-[30px] w-[30px] -translate-y-1/2 items-center justify-center rounded-[15px] bg-white text-black shadow-[0_2px_8px_rgba(0,0,0,0.15)] transition-colors hover:text-[#A3342D]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -116,7 +163,7 @@ export function ReviewsSection({
               type="button"
               onClick={() => setStartIdx((i) => (i + 1) % total)}
               aria-label="Next reviews"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E5DC] text-black transition-colors hover:border-[#A3342D] hover:text-[#A3342D]"
+              className="absolute -right-3 top-1/2 flex h-[30px] w-[30px] -translate-y-1/2 items-center justify-center rounded-[15px] bg-white text-black shadow-[0_2px_8px_rgba(0,0,0,0.15)] transition-colors hover:text-[#A3342D]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>

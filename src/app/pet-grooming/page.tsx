@@ -11,6 +11,7 @@ import {
   SITE_INFO,
 } from "@/data/site";
 import { TransformationsGallery } from "@/components/TransformationsGallery";
+import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { TeamSection } from "@/components/TeamSection";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -229,21 +230,10 @@ export default function PetGroomingPage() {
           </div>
 
           <div className="mt-14 grid grid-cols-2 gap-8 lg:grid-cols-4">
-            {[
-              { value: "2", label: "Locations" },
-              { value: "8+", label: "Years" },
-              { value: "10000+", label: "Pets Served" },
-              { value: "100%", label: "Pet Safe Products" },
-            ].map((s) => (
-              <div key={s.label}>
-                <p className="font-heading text-[36px] font-medium leading-none text-[rgba(145,27,19,0.65)] xl:text-[64px]">
-                  {s.value}
-                </p>
-                <p className="mt-2 font-heading text-[18px] font-medium text-black">
-                  {s.label}
-                </p>
-              </div>
-            ))}
+            <AnimatedCounter target={2} suffix="" label="Locations" />
+            <AnimatedCounter target={8} suffix="+" label="Years" />
+            <AnimatedCounter target={10000} suffix="+" label="Pets Served" />
+            <AnimatedCounter target={100} suffix="%" label="Pet Safe Products" />
           </div>
         </div>
       </section>
