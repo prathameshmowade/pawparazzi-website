@@ -115,7 +115,7 @@ export default function HomePage() {
           </div>
 
           {/* Dog Cutout + Circular "Know More" Badge */}
-          <div className="relative flex justify-center pt-[40px] md:pt-0 xl:col-span-5 xl:justify-end">
+          <div className="relative flex justify-center pt-[60px] xl:col-span-5 xl:justify-end xl:pt-0">
             <img
               src="/wp-content/uploads/2026/03/5-Spa-Day-Goldie-2-768x960.png"
               alt="Happy Golden Retriever at Pawparazzi Grooming Spa"

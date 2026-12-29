@@ -12,7 +12,7 @@ export function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Pawparazzi on WhatsApp"
-        className="animate-joinchat fixed bottom-[64px] right-5 z-40 flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_6px_18px_rgba(0,0,0,0.2)] transition-transform hover:scale-105 hover:bg-[#1ebe5d] md:bottom-5"
+        className="animate-joinchat fixed bottom-[64px] right-5 z-40 flex h-[60px] w-[60px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_6px_18px_rgba(0,0,0,0.2)] transition-transform hover:scale-105 hover:bg-[#1ebe5d] xl:bottom-5"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -26,10 +26,10 @@ export function FloatingWhatsApp() {
         </svg>
       </a>
 
-      {/* Mobile-Only Sticky Bottom Call Bar matching p6ventures.com */}
+      {/* Mobile & Tablet Sticky Bottom Call Bar matching p6ventures.com */}
       <a
         href="tel:+916302099421"
-        className="fixed bottom-0 left-0 right-0 z-30 flex h-[54px] items-center justify-center gap-2.5 bg-[#F0D9BE] font-sans text-[17px] font-medium text-[#A3342D] shadow-[0_-2px_8px_rgba(0,0,0,0.08)] md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-30 flex h-[54px] items-center justify-center gap-2.5 bg-[#F0D9BE] font-sans text-[17px] font-medium text-[#A3342D] shadow-[0_-2px_8px_rgba(0,0,0,0.08)] xl:hidden"
       >
         <Phone className="h-[18px] w-[18px]" />
         <span>Call Us Today</span>
