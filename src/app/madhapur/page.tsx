@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LOCATIONS } from "@/data/site";
+import { LOCATIONS, MADHAPUR_FAQS } from "@/data/site";
 import { LocationPageTemplate, type LocationPageData } from "@/components/LocationPageTemplate";
 
 export const metadata: Metadata = {
@@ -85,7 +85,22 @@ const DATA: LocationPageData = {
     "When you trust us with your pet, you’re trusting fellow pet parents who truly get it.",
   resultsHeading: "Real Pets from Madhapur. Real Transformations.",
   reviewsEyebrow: "WHAT MADHAPUR PET PARENTS SAY",
-  reviewsHeading: "Loved by Pet Parents in Madhapur & HITEC City",
+  reviewsHeading: "Trusted by Pet Parents Near HITEC City",
+  studioCard: {
+    title: "Pawparazzi Madhapur – Pet Grooming, Spa & Photography Studio",
+    perks: [
+      "Easy access from HITEC City, Gachibowli, Kondapur",
+      "Studio & outdoor photography nearby",
+      "Advance booking recommended",
+    ],
+    visitLabel: "VISIT PAWPARAZZI MADHAPUR",
+    address: "Kavuri Hills, Madhapur, Hyderabad",
+    hours: "Mon–Sun: 9:00 AM – 8:00 PM",
+    phone: "98496 99511",
+  },
+  faqs: MADHAPUR_FAQS,
+  ctaHeading: "Your Pet Deserves Better Care Right Here in Madhapur.",
+  ctaSubtitle: "Premium grooming. Real wellness. Beautiful memories.",
   address: madhapur.address,
   mapUrl: madhapur.mapUrl,
 };

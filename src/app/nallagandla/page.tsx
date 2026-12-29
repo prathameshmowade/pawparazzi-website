@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LOCATIONS } from "@/data/site";
+import { LOCATIONS, NALLAGANDLA_FAQS, NALLAGANDLA_TEAM_MEMBERS } from "@/data/site";
 import { LocationPageTemplate, type LocationPageData } from "@/components/LocationPageTemplate";
 
 export const metadata: Metadata = {
@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 const nallagandla = LOCATIONS[1];
 
 const DATA: LocationPageData = {
-  eyebrow: "Live near Nallagandla, Narsingi, ORR, Gachibowli, or Tellapur?",
+  eyebrow: "LIVE NEAR NALLAGANDLA, NARSINGI, ORR, GACHIBOWLI, OR TELLAPUR?",
+  eyebrowLine2: "TIRED OF DRIVING ACROSS HYDERABAD FOR SAFE, GENTLE, HIGH-QUALITY PET CARE?",
   h1: "Pet Grooming, Luxury Spa & Dog Photography Studio in Nallagandla, Hyderabad",
   introParagraph:
     "Welcome to Pawparazzi, Nallagandla — your neighbourhood’s boutique pet spa. From professional dog & cat grooming and a relaxed retail shopping experience to emotion-filled pet photography, we bring premium care closer to home.",
@@ -82,10 +83,28 @@ const DATA: LocationPageData = {
   includesHeading: "What Your Pet Gets at Pawparazzi Nallagandla",
   teamHeading: "A Family-Run Pet Wellness Studio in Hyderabad",
   teamClosing:
-    "When you bring your pet to Pawparazzi Nallagandla, you’re trusting fellow pet parents.",
+    "When you trust us with your pet, you’re trusting fellow pet parents.",
+  teamMembers: NALLAGANDLA_TEAM_MEMBERS,
+  showTransformations: false,
+  showInstagram: false,
   resultsHeading: "Real Pets from Nallagandla. Real Transformations.",
   reviewsEyebrow: "WHAT NALLAGANDLA PET PARENTS SAY",
   reviewsHeading: "Trusted by Pet Parents Around Nallagandla & ORR",
+  studioCard: {
+    title: "Pawparazzi Madhapur Pet Grooming, Spa & Photography Studio",
+    perks: [
+      "Easy access from Narsingi, Puppalaguda, Manikonda, Kollur",
+      "Near ORR – quick in and out",
+      "Advance booking recommended",
+    ],
+    visitLabel: "VISIT PAWPARAZZI MADHAPUR",
+    address: "Nallagandla Road, opp. Aparna Sarovar Grande, HUDA Layout, Nallagandla, Hyderabad",
+    hours: "Mon–Sun: 9:00 AM – 8:00 PM",
+    phone: "98496 99511",
+  },
+  faqs: NALLAGANDLA_FAQS,
+  ctaHeading: "Better Pet Care Starts Right Here in Nallagandla.",
+  ctaSubtitle: "Premium grooming. Real wellness. Beautiful memories.",
   address: nallagandla.address,
   mapUrl: nallagandla.mapUrl,
   heroImage: "/wp-content/uploads/2026/02/DSC08534-copy21-scaled.jpg",

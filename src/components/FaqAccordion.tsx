@@ -3,12 +3,25 @@
 import { useState } from "react";
 import { FAQS } from "@/data/site";
 
-export function FaqAccordion() {
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface FaqAccordionProps {
+  items?: FaqItem[];
+  maxWidthClass?: string;
+}
+
+export function FaqAccordion({
+  items = FAQS,
+  maxWidthClass = "max-w-[630px]",
+}: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="mx-auto max-w-[630px] space-y-[10px]">
-      {FAQS.map((faq, idx) => {
+    <div className={`mx-auto ${maxWidthClass} space-y-[10px]`}>
+      {items.map((faq, idx) => {
         const isOpen = openIndex === idx;
         return (
           <div

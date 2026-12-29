@@ -199,6 +199,94 @@ export const TEAM_MEMBERS = [
   },
 ];
 
+export const ABOUT_TEAM_MEMBERS = [
+  {
+    name: "Pratap",
+    role: "Husband wife duo, owners, lifelong animal lovers.",
+    bio: "They lead Pawparazzi with gentleness, patience, and deep care for every pet, especially anxious, senior, and rescue pets.",
+    image: "/wp-content/uploads/2026/02/P6-Ventures-—-more-than-a-family-business.We-call-ourselves-P6-not-just-because-of-the-names-beh.jpg",
+  },
+  {
+    name: "Poonam",
+    role: "Husband wife duo, owners, lifelong animal lovers.",
+    bio: "They lead Pawparazzi with gentleness, patience, and deep care for every pet, especially anxious, senior, and rescue pets.",
+    image: "/wp-content/uploads/2026/02/P6-Ventures-—-more-than-a-family-business.We-call-ourselves-P6-not-just-because-of-the-names-beh1.jpg",
+  },
+  {
+    name: "Prathima",
+    role: "Owner, Pawparazzi Pet Photography",
+    bio: "She creates meaningful pet portraits so families can preserve beautiful memories, not just snapshots.",
+    image: "/wp-content/uploads/2026/02/P6-Ventures-—-more-than-a-family-business.We-call-ourselves-P6-not-just-because-of-the-names-beh2.jpg",
+  },
+  {
+    name: "Prajwal",
+    role: "Owner, Pawparazzi Pet Photography",
+    bio: "She creates meaningful pet portraits so families can preserve beautiful memories, not just snapshots.",
+    image: "/wp-content/uploads/2026/02/P6-Ventures-—-more-than-a-family-business.We-call-ourselves-P6-not-just-because-of-the-names-beh3.jpg",
+  },
+  {
+    name: "Pax",
+    role: "Owner, Pawparazzi Pet Photography",
+    bio: "She creates meaningful pet portraits so families can preserve beautiful memories, not just snapshots.",
+    image: "/wp-content/uploads/2026/02/P6-Ventures-—-more-than-a-family-business.We-call-ourselves-P6-not-just-because-of-the-names-beh4.jpg",
+  },
+  {
+    name: "Prancer",
+    role: "CEO, Chief Everything Officer",
+    bio: "The heart of Pawparazzi, reminding us that love, joy, and loyalty come first for every pet we care for.",
+    image: "/wp-content/uploads/2026/02/P6-Ventures-—-more-than-a-family-business.We-call-ourselves-P6-not-just-because-of-the-names-beh5.jpg",
+  },
+];
+
+export const NALLAGANDLA_TEAM_MEMBERS = [
+  TEAM_MEMBERS[0],
+  TEAM_MEMBERS[1],
+  TEAM_MEMBERS[2],
+  {
+    name: "Prajwal",
+    role: "Owner – Pawparazzi Pet Photography",
+    bio: "Oversees operations, retail curation, and seamless guest experiences across Hyderabad.",
+    image: "/wp-content/uploads/2026/02/P6-Ventures-—-more-than-a-family-business.We-call-ourselves-P6-not-just-because-of-the-names-beh3.jpg",
+  },
+  TEAM_MEMBERS[5],
+  TEAM_MEMBERS[4],
+];
+
+export const ABOUT_STORY_GALLERY = [
+  {
+    src: "/wp-content/uploads/elementor/thumbs/DSC_0163-5_Original-scaled-e1772281524295-rnwui7zomkdfh6drt6xblgpkm34cowpgj6unul7jno.webp",
+    alt: "Pax cherished memory 1",
+  },
+  {
+    src: "/wp-content/uploads/elementor/thumbs/IMG-20150622-WA0001_Original-rnwuigg8y0386o4cn90jrxzwh82gy28wi90m8s3m48.jpg",
+    alt: "Pax cherished memory 2",
+  },
+  {
+    src: "/wp-content/uploads/elementor/thumbs/12345999_972924202799810_872844347_n_Original-rnwui8xjfbsxlsf9v5rj7zw7q53j8hf1t7sqekeri0.jpg",
+    alt: "Pax cherished memory 3",
+  },
+  {
+    src: "/wp-content/uploads/elementor/thumbs/IMG_3100_Original-scaled-rnwuigg83axq22eqk0eqaot1r34bvtzwdzszxsrk3g.jpg",
+    alt: "Pax cherished memory 4",
+  },
+  {
+    src: "/wp-content/uploads/elementor/thumbs/IMG_7982-rnwui71v1nqcyki064ya30dajdcst37l4yhrg0hjug.jpg",
+    alt: "Pax cherished memory 5",
+  },
+  {
+    src: "/wp-content/uploads/elementor/thumbs/IMG_7981-rnwui71vnl4krkkvdldv51sh21gm4ytg2uscipq5v0.jpg",
+    alt: "Pax cherished memory 6",
+  },
+  {
+    src: "/wp-content/uploads/elementor/thumbs/Pax-Original-rnwui8xiteepsscenpby5yh17gzpwlt6vbi5bv65hg.jpg",
+    alt: "Pax cherished memory 7",
+  },
+  {
+    src: "/wp-content/uploads/elementor/thumbs/DSC_0213-2_Original-scaled-rnwuigg8y0386o4cn90jrxzwh82gy28wi90m8s3m48.webp",
+    alt: "Pax cherished memory 8",
+  },
+];
+
 export const WHY_PAWPARAZZI = [
   {
     title: "Premium, Pet-Safe Products",
@@ -344,39 +432,46 @@ export const LOCATIONS = [
 
 export const GOOGLE_REVIEWS = [
   {
-    author: "Rachana Varman",
+    author: "rachana varman",
+    date: "11 months ago",
     rating: 5,
-    text: "I had a very nice experience at PAWPARAZZI. The staff are very considerate, friendly, and truly helpful. On request, they even accompany the pet gently through the process. I would definitely recommend this grooming place to fellow pet parents to bring their fur babies. They are in safe and caring hands here.",
+    text: "I had a very nice experience at PAWPARAZZI . The staff are very considerate, friendly, and truly helpful. On request, they even accompany the pet safely from the main road, which shows how caring and responsible they are.\n\nEven after the store changed from Heads Up For Tails to Pawparazzi, I honestly don’t see much difference in the quality of service. The team’s efforts, dedication, and professionalism remain commendable.\n\nI would definitely recommend this grooming place to fellow pet parents to bring their fur babies. They are in safe and caring hands here.",
   },
   {
     author: "Amit Malik",
+    date: "11 months ago",
     rating: 5,
-    text: "Very professional services, courteous staff and positive experience always.",
+    text: "Very professional services, courteous staff and positive experience always",
   },
   {
     author: "Ankita Mahajan",
+    date: "11 months ago",
     rating: 5,
     text: "Very good service and they explain things really well.",
   },
   {
     author: "Vishal Sharma",
+    date: "11 months ago",
     rating: 5,
-    text: "We have done our golden spa frequently from this place. Service is really good and spa has been done by experienced staff. They maintain great care and hygiene.",
+    text: "We have done our golden spa frequently from this place. Service is really good and spa has been done by experience staff. They are maintaining good variety of products for pets.",
   },
   {
-    author: "Ajay Halepaty",
+    author: "ajay halepaty",
+    date: "11 months ago",
     rating: 5,
     text: "Amazing spa service provided to our fur babies. They took care of them really well.",
   },
   {
     author: "Nidhi Srivastava",
+    date: "12 months ago",
     rating: 5,
-    text: "Really happy with their service. I am regular here for the past 4 years.",
+    text: "Really happy with their service. I am regular here for the past 4 years",
   },
   {
     author: "Gourang Ahuja",
+    date: "12 months ago",
     rating: 5,
-    text: "I had an experience with this store that genuinely deserves appreciation. What stood out was how the store manager, Revanth, handled the situation with calm, empathetic, and proactive ownership, and the owner followed through to resolution. Highly recommend this store not just for their products, but for the people behind it.",
+    text: "I had an experience with this store that genuinely deserves appreciation.\n\nI accidentally made a UPI payment to the number linked to the store’s phone via WhatsApp while placing order through a chat, not realizing that the UPI ID was being misused by someone completely unrelated to the store. Because of this, the payment went to the wrong person and I had to repay to the correct UPI ID to get my pet’s food.\n\nWhat stood out was how the store manager, Revanth, handled the situation. Even though it was clearly not the store’s fault, he felt personally responsible for the inconvenience. For me the matter was closed but in background, he immediately escalated the issue to the owner, followed up relentlessly.\n\nThe owner then took it a step further by raising formal complaints, including with the bank and RBI channels. After proper investigation, they were able to trace the misuse of the number, retrieve details of the person involved, and recover payments made by multiple other customers. A month later, got a phone call from Revanth, explaining the issue and the wrongly transferred amount was returned.\n\nThis level of ownership, integrity, and customer-first attitude is rare. Revanth was calm, empathetic, and proactive throughout, and the store’s commitment to doing the right thing left a very strong impression on me.\n\nHighly recommend this store not just for their products, but for the people behind it. They genuinely care about their customers.",
   },
 ];
 
@@ -532,4 +627,196 @@ export const PHOTOGRAPHY_GALLERY = [
   { src: "/wp-content/uploads/2026/03/DSC01893.jpg", alt: "Playful dog photoshoot" },
   { src: "/wp-content/uploads/2026/03/DSC02305-copy.jpg", alt: "Pet parent and dog portrait" },
   { src: "/wp-content/uploads/2026/03/10801276832-scaled.jpg", alt: "Pawparazzi pet photography highlight" },
+];
+
+export const GROOMING_FAQS = [
+  {
+    question: "How often should I groom my pet in Hyderabad?",
+    answer:
+      "Long coats: every 4–6 weeks. Short coats: every 6–8 weeks. Monsoon: every 2–3 weeks. Summer: every 3–4 weeks. Winter: every 6–8 weeks.",
+  },
+  {
+    question: "What’s the difference between full grooming and hair cut services?",
+    answer:
+      "Full grooming includes bath, de-shedding, nails, ears, teeth, conditioning, drying, and sanitary trim (no haircut). Hair cut includes breed-specific styling with bath & blow-dry.",
+  },
+  {
+    question: "How long does a full grooming session take?",
+    answer:
+      "A full grooming session depends mainly on the length and type of your dog’s coat. Smaller dogs usually take longer because they often have longer hair and need haircuts, while bigger dogs take less time due to shorter fur. On average, grooming takes 1.5–2 hours for small dogs, 2–2.5 hours for medium dogs, 2.5–3 hours for large dogs, and 3–3.5 hours for extra-large dogs. Haircuts can add 45–60 minutes, while quick services take about 20–30 minutes.",
+  },
+  {
+    question: "Do you handle anxious or aggressive pets?",
+    answer:
+      "Yes. We welcome pets of all temperaments using calm handling, breaks for them to relax, and positive reinforcement. We regularly groom pets other salons refuse.",
+  },
+  {
+    question: "What products do you use for grooming?",
+    answer:
+      "We use vet-approved, pH-balanced, hypoallergenic, professional pet products —never human shampoo. Sensitive-skin options available. All included in the price.",
+  },
+  {
+    question: "Are vaccinations required?",
+    answer:
+      "Yes. Dogs: Rabies, DHPP/Distemper, Bordetella. Cats: Rabies, FVRCP. Bring records on your first visit. Medical exemptions are accommodated with advance notice.",
+  },
+  {
+    question: "Can I stay and watch my pet being groomed?",
+    answer:
+      "Pets usually stay calmer without their parents present. You can watch your pet’s grooming though the TV display in our store that shows you the Live CCTV footage from the spa!",
+  },
+  {
+    question: "What if my pet has severely matted fur?",
+    answer:
+      "We safely de-mat using professional tools. If mats are painful, we recommend a short “reset” cut. Prevent the matting with daily brushing in monsoon and grooming every 2–3 weeks.",
+  },
+  {
+    question: "Do you groom cats?",
+    answer:
+      "Yes! All cat breeds are welcome. Full grooming starts at ₹1,500 (Small category). We use gentle, cat-safe handling.",
+  },
+  {
+    question: "Do you offer multi-session spa packages?",
+    answer:
+      "Yes. Discounted multi-session packages are available for regular grooming, multiple pets, and high-maintenance breeds. Ask any location for options.",
+  },
+];
+
+export const MADHAPUR_FAQS = [
+  {
+    question: "Do you offer pet grooming in Madhapur?",
+    answer:
+      "Yes, Pawparazzi provides professional pet grooming in Madhapur, including bathing, blow drying, nail trimming, ear cleaning, coat care, and styling services.",
+  },
+  {
+    question: "Do you offer early morning or late evening appointments in Madhapur?",
+    answer: "Our spa is open from 11am – 7:30pm every day, no days off!",
+  },
+  {
+    question: "What products are available at your pet shop in Madhapur?",
+    answer:
+      "Our pet shop offers pet food, treats, toys, accessories, grooming products, healthcare essentials, and other daily pet care items.",
+  },
+  {
+    question: "Is parking available near the Madhapur studio?",
+    answer: "Yes. Convenient parking is available near our Kavuri Hills location for easy drop-offs and pickups.",
+  },
+  {
+    question: "How often should I book pet grooming for my pet?",
+    answer: "Most pets benefit from professional grooming every 4–8 weeks, depending on their breed, coat type, and lifestyle.",
+  },
+  {
+    question: "Can I book same-day appointments at Pawparazzi Madhapur?",
+    answer: "Same-day slots are sometimes available for grooming. Pet Photography services require advance booking.",
+  },
+  {
+    question: "How do you ensure hygiene between pets?",
+    answer: "All tools, tables, tubs, and surfaces are sanitized after every session using pet-safe disinfectants.",
+  },
+  {
+    question: "Do you separate cats and dogs during services?",
+    answer: "Cat grooming sessions are usually slotted when there are no dogs in the spa.",
+  },
+  {
+    question: "Can I reschedule my appointment if my work schedule changes?",
+    answer: "Yes. You can reschedule with prior notice.",
+  },
+  {
+    question: "Do you provide reminders before my appointment?",
+    answer: "Yes. We send WhatsApp reminders and confirmations before your scheduled visit.",
+  },
+  {
+    question: "Can I wait at the studio during my pet’s session?",
+    answer: "Yes. You can wait in our reception area or step out nearby and return at pickup time.",
+  },
+  {
+    question: "Are your services suitable for first-time pet parents?",
+    answer: "Absolutely. We guide first-time pet parents on care routines, service frequency, and aftercare.",
+  },
+  {
+    question: "Do you offer gift vouchers for pet grooming, spa, or photoshoots?",
+    answer: "Yes. Gift vouchers are available and make great presents for birthdays, adoptions, and festive occasions.",
+  },
+];
+
+export const NALLAGANDLA_FAQS = [
+  {
+    question: "Do you offer doorstep pickup or drop-off in Nallagandla?",
+    answer:
+      "No. Services are provided at our spa to ensure a calm, hygienic environment for pets. We would love for you to bring them in & enjoy the Pawparazzi Experience",
+  },
+  {
+    question: "Is Pawparazzi Nallagandla suitable for puppies and kittens on their first visit?",
+    answer:
+      "Yes ofcourse! We offer gentle, short introductory sessions for first-time visitors to build comfort and trust.",
+  },
+  {
+    question: "Can I book weekend slots at the Nallagandla studio?",
+    answer: "Yes. We’re open on weekends, but slots fill fast. Advance booking is recommended.",
+  },
+  {
+    question: "Do you accommodate large breeds comfortably at this location?",
+    answer: "Yes! Our Nallagandla studio is equipped for large and giant breeds with spacious grooming and spa areas.",
+  },
+  {
+    question: "Are siblings or multiple pets scheduled together at Nallagandla?",
+    answer: "Yes. We can schedule siblings together or back-to-back for convenience.",
+  },
+  {
+    question: "Can I tour the Nallagandla studio before booking?",
+    answer: "Yes. Quick walkthroughs are welcome!",
+  },
+];
+
+export const TELANGANA_FAQS = [
+  {
+    question: "Do you offer pet grooming in Telangana?",
+    answer:
+      "Yes, Pawparazzi provides professional pet grooming in Telangana, including bathing, blow drying, nail trimming, ear cleaning, coat care, and styling services.",
+  },
+  {
+    question: "Do you offer early morning or late evening appointments in Telangana?",
+    answer: "Our spa is open from 11am – 7:30pm every day, no days off!",
+  },
+  {
+    question: "What products are available at your pet shop in Telangana?",
+    answer:
+      "Our pet shop offers pet food, treats, toys, accessories, grooming products, healthcare essentials, and other daily pet care items.",
+  },
+  {
+    question: "How often should I book pet grooming for my pet?",
+    answer: "Most pets benefit from professional grooming every 4–8 weeks, depending on their breed, coat type, and lifestyle.",
+  },
+  {
+    question: "Can I book same-day appointments?",
+    answer: "Same-day slots are sometimes available for grooming. Pet Photography services require advance booking.",
+  },
+  {
+    question: "How do you ensure hygiene between pets?",
+    answer: "All tools, tables, tubs, and surfaces are sanitized after every session using pet-safe disinfectants.",
+  },
+  {
+    question: "Do you separate cats and dogs during services?",
+    answer: "Cat grooming sessions are usually slotted when there are no dogs in the spa.",
+  },
+  {
+    question: "Can I reschedule my appointment if my work schedule changes?",
+    answer: "Yes. You can reschedule with prior notice.",
+  },
+  {
+    question: "Do you provide reminders before my appointment?",
+    answer: "Yes. We send WhatsApp reminders and confirmations before your scheduled visit.",
+  },
+  {
+    question: "Can I wait at the studio during my pet’s session?",
+    answer: "Yes. You can wait in our reception area or step out nearby and return at pickup time.",
+  },
+  {
+    question: "Are your services suitable for first-time pet parents?",
+    answer: "Absolutely. We guide first-time pet parents on care routines, service frequency, and aftercare.",
+  },
+  {
+    question: "Do you offer gift vouchers for pet grooming, spa, or photoshoots?",
+    answer: "Yes. Gift vouchers are available and make great presents for birthdays, adoptions, and festive occasions.",
+  },
 ];

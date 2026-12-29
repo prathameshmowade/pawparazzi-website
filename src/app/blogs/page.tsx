@@ -15,7 +15,7 @@ export default function BlogsPage() {
 
   return (
     <section className="bg-white pb-[70px] pt-[95px] lg:pt-[135px]">
-      <div className="p6-section-px">
+      <div className="mx-auto max-w-[1290px] px-[20px] md:px-[40px] xl:px-0">
         <BlogExplorer posts={sortedPosts} />
       </div>
     </section>

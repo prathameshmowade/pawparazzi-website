@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TELANGANA_FAQS } from "@/data/site";
 import { LocationPageTemplate, type LocationPageData } from "@/components/LocationPageTemplate";
 
 export const metadata: Metadata = {
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const DATA: LocationPageData = {
-  eyebrow: "Serving Pet Parents Across Hyderabad & Telangana",
+  eyebrow: "LIVE NEAR HITEC CITY? TIRED OF LONG DRIVES FOR GOOD PET CARE?",
   h1: "Pet Grooming, Spa & Photography in Telangana",
   introParagraph:
     "Your pet deserves premium grooming, relaxing spa therapy, & beautiful photography right here in Telangana. Just expert care your pet feels, sees, and enjoys.",
@@ -28,12 +29,12 @@ const DATA: LocationPageData = {
     "At Pawparazzi, we understand the rhythm of life across Hyderabad and Telangana, and we’ve built our studios to give your pet calm, thoughtful care in every season.",
   whyCards: [
     {
-      title: "Beat the Busy City Lifestyle Stress",
+      title: "Beat the IT Corridor Lifestyle Stress",
       description:
         "Long workdays and packed schedules leave little room for slow, careful home grooming. Our professional pet grooming sessions make regular upkeep calm and dependable.",
     },
     {
-      title: "Telangana Climate Ready",
+      title: "Telangana Climate",
       description:
         "Telangana’s heat, dust, humidity, and monsoon moisture can take a serious toll on your pet’s skin and coat. Our spa treatments are tailored for seasonal comfort.",
     },
@@ -81,8 +82,24 @@ const DATA: LocationPageData = {
   teamClosing:
     "When you trust us with your pet, you’re trusting fellow pet parents who truly get it.",
   resultsHeading: "Real Pets from Telangana. Real Transformations.",
-  reviewsEyebrow: "WHAT PET PARENTS SAY",
-  reviewsHeading: "Loved by Pet Parents Across Telangana",
+  showInstagram: true,
+  reviewsEyebrow: "WHAT TELANGANA PET PARENTS SAY",
+  reviewsHeading: "Trusted by Pet Parents In Telangana",
+  studioCard: {
+    title: "Pawparazzi Telangana – Pet Grooming, Spa & Photography Studio",
+    perks: [
+      "Easy access from HITEC City, Gachibowli, Kondapur",
+      "Studio & outdoor photography nearby",
+      "Advance booking recommended",
+    ],
+    visitLabel: "VISIT PAWPARAZZI TELANGANA",
+    address: "Kavuri Hills, Madhapur, Hyderabad",
+    hours: "Mon–Sun: 9:00 AM – 8:00 PM",
+    phone: "98496 99511",
+  },
+  faqs: TELANGANA_FAQS,
+  ctaHeading: "Your Pet Deserves Better Care Right Here in Telangana.",
+  ctaSubtitle: "Premium grooming. Real wellness. Beautiful memories.",
 };
 
 export default function TelanganaPage() {

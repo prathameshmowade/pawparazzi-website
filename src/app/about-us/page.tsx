@@ -1,40 +1,13 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
+import { ABOUT_STORY_GALLERY, ABOUT_TEAM_MEMBERS } from "@/data/site";
 import { TeamSection } from "@/components/TeamSection";
-import { BookingCtaBanner } from "@/components/BookingCtaBanner";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
     "Pawparazzi is a P6 Ventures family-run pet wellness brand built by Pratap, Poonam, Prathima, Prajwal, Pax & Prancer in Hyderabad.",
 };
-
-const STORY_GALLERY = [
-  {
-    src: "/wp-content/uploads/elementor/thumbs/DSC_0163-5_Original-scaled-e1772281524295-rnwui7zomkdfh6drt6xblgpkm34cowpgj6unul7jno.webp",
-    alt: "Pax portrait",
-  },
-  {
-    src: "/wp-content/uploads/elementor/thumbs/IMG-20150622-WA0001_Original-rnwuigg8y0386o4cn90jrxzwh82gy28wi90m8s3m48.jpg",
-    alt: "Bringing Pax home in 2015",
-  },
-  {
-    src: "/wp-content/uploads/elementor/thumbs/12345999_972924202799810_872844347_n_Original-rnwui8xjfbsxlsf9v5rj7zw7q53j8hf1t7sqekeri0.jpg",
-    alt: "Pax growing up",
-  },
-  {
-    src: "/wp-content/uploads/elementor/thumbs/IMG_3100_Original-scaled-rnwuigg83axq22eqk0eqaot1r34bvtzwdzszxsrk3g.jpg",
-    alt: "Pax memories",
-  },
-  {
-    src: "/wp-content/uploads/elementor/thumbs/Pax-Original-rnwui8xiteepsscenpby5yh17gzpwlt6vbi5bv65hg.jpg",
-    alt: "Pax remembrance portrait",
-  },
-  {
-    src: "/wp-content/uploads/elementor/thumbs/DSC_0213-2_Original-scaled-rnwuigg8y0386o4cn90jrxzwh82gy28wi90m8s3m48.webp",
-    alt: "Pax smiling",
-  },
-];
 
 const BELIEFS = [
   {
@@ -46,14 +19,19 @@ const BELIEFS = [
     description: "We never rush sessions. Your pet’s comfort comes first.",
   },
   {
-    title: "Quality Without Compromise",
+    title: "Quality Without\nCompromise",
     description:
       "From grooming products to spa treatments to pet store brands, we choose only what we would use for our own pets.",
   },
   {
-    title: "Community and Homegrown Love",
+    title: "Community and\nHomegrown Love",
     description:
       "We proudly support indie and homegrown pet brands that share our values of safety, quality, and care.",
+  },
+  {
+    title: "Kindness in Every Touch",
+    description:
+      "Every interaction with pets and pet parents is guided by patience, empathy, and respect.",
   },
 ];
 
@@ -102,44 +80,73 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* Full-Width Brand Red (#A3342D) Our Story Section */}
+      {/* Full-Width Brand Red (#A3342D) Our Story Section (Centered + All 11 Paragraphs + 8 Gallery Photos) */}
       <section className="bg-[#A3342D] py-[65px] text-white lg:py-[100px]">
         <div className="p6-section-px">
-          <div className="max-w-[820px]">
+          <div className="mx-auto max-w-[920px] text-center">
             <h2 className="font-heading text-[31px] font-medium leading-[1.13] text-white sm:text-[47px] sm:leading-[53.11px]">
               Our Story
             </h2>
-            <div className="mt-6 space-y-4 font-sans text-[16px] leading-[26px] text-white/90">
+            <div className="mt-7 space-y-4 font-sans text-[16px] leading-[26px] text-white/95">
               <p>
                 My whole life I begged my parents for a dog and they kept
                 telling me that when I turned 13 I would be able to take care of
-                one and that’s when they would get me one.
+                one and that’s when they would get me a pet. When I turned 10, I
+                moved to a boarding school and unfortunately, my chance of
+                getting a dog did not materialize.
               </p>
               <p>
                 In 2015, when I started college we were finally able to bring
                 home this cute little bundle of joy who we named Pax. He was the
-                best dog ever. True to his name, he brought peace and joy into
-                every corner of our home.
+                best dog ever. True to his name, he always made sure that we
+                didn’t scream at each other and that there was peace at home,
+                because if we did, he would bark at us and tell us to stop! He
+                was adorable. He was our new sibling and we loved him dearly.
               </p>
               <p>
                 In September 2017, Pax passed away after undergoing a surgery.
                 Being a photographer, I loved taking his photographs and took
-                thousands of them which helped us hold onto his warmth.
+                thousands of them which helped me capture memories that we
+                shared with him over the course of his life. These photographs
+                now help us relive those memories even today, as the photographs
+                hang on our walls.
               </p>
               <p>
                 Pawparazzi was started soon after Pax passed, with the idea that
-                we would help families capture precious moments of their pets —
-                moments which will then become memories to hold onto forever.
+                we would help families capture precious moments of their pets,
+                moments which will then become invaluable memories.
+              </p>
+              <p>
+                Our logo is Pax’s pawprint. It is the only thing we have left of
+                his &amp; it serves as a constant reminder of why we started
+                &amp; what our mission is.
               </p>
               <p>
                 Losing Pax, my two-and-a-half-year-old dog, was one of the
-                hardest periods of my life. I went back to the photographs.
-                Frame by frame, moment by moment, something softened. The grief
-                didn’t disappear, but it changed shape. The memories became
-                something I could live inside again.
+                hardest periods of my life. For a long time, all I could focus
+                on was the pain of losing him. The suddenness of it. The
+                absence. How quiet everything felt after.
               </p>
+              <p>
+                During one of those days, my father said something to help me
+                carry that grief. He asked us to stop looking only at the loss
+                and to also look at the life Pax had lived with us. Even if it
+                was brief, it was full.
+              </p>
+              <p>
+                I went back to the photographs. Frame by frame, moment by
+                moment, something softened. The grief didn’t disappear, but it
+                changed shape. The memories became warmer, fuller, alive again.
+              </p>
+              <p>
+                Somewhere in that process, a realisation stayed with me. So many
+                people love their pets deeply. And so many of them don’t have
+                photographs that let them return to those moments when they’re
+                gone. Not just phone pictures, but images that honour the
+                relationship and the life shared.
+              </p>
+              <p>In every way, Pawparazzi exists because of that realisation.</p>
               <p className="font-medium text-white">
-                In every way, Pawparazzi exists because of that realisation.
                 Photography for me stopped being about images a long time ago.
                 It became about remembrance, about giving people a way to
                 revisit love, not just loss.
@@ -147,8 +154,8 @@ export default function AboutUsPage() {
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {STORY_GALLERY.map((img) => (
+          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {ABOUT_STORY_GALLERY.map((img) => (
               <div
                 key={img.src}
                 className="aspect-square overflow-hidden rounded-[12px] border border-white/20 bg-white/10"
@@ -164,8 +171,17 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* Meet the Hearts Behind Pawparazzi */}
-      <TeamSection heading="Meet the Hearts Behind Pawparazzi" showBio />
+      {/* Meet the Hearts Behind Pawparazzi (Left-aligned heading, 35px H3 names, exact 6 cards) */}
+      <TeamSection
+        heading="Meet the Hearts Behind Pawparazzi"
+        hideEyebrow
+        intro=""
+        subheading=""
+        members={ABOUT_TEAM_MEMBERS}
+        variant="about"
+        alignLeftHeading
+        closingNote="When you trust us with your pet, you’re trusting fellow pet parents who truly get it."
+      />
 
       {/* Our Pet, Our Teacher */}
       <section className="bg-white py-[60px] lg:py-[90px]">
@@ -205,7 +221,7 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* Warm Beige (#F1E8DB) Our Vision Quote Section */}
+      {/* Warm Beige (#F1E8DB) Our Vision & Our Mission */}
       <section className="bg-[#F1E8DB] py-[60px] lg:py-[90px]">
         <div className="p6-section-px grid grid-cols-1 gap-10 lg:grid-cols-2">
           <div>
@@ -234,7 +250,7 @@ export default function AboutUsPage() {
             </ul>
           </div>
 
-          <div className="rounded-[16px] bg-white p-8 sm:p-10">
+          <div className="overflow-hidden rounded-[16px] bg-white p-8 sm:p-10">
             <p className="font-heading text-[14px] font-medium uppercase tracking-[1px] text-[#A3342D]">
               Our Mission
             </p>
@@ -259,26 +275,31 @@ export default function AboutUsPage() {
                 </li>
               ))}
             </ul>
+            <img
+              src="/wp-content/uploads/2026/02/IMG_88201-scaled.jpg"
+              alt="Pawparazzi care mission"
+              className="mt-6 aspect-[16/10] w-full rounded-[12px] object-cover"
+            />
           </div>
         </div>
       </section>
 
-      {/* What We Believe In */}
+      {/* What We Believe In (5 Cards, 35px H3 titles) */}
       <section className="bg-white py-[60px] lg:py-[90px]">
         <div className="p6-section-px">
           <h2 className="font-heading text-[31px] font-medium leading-[1.13] text-[#A3342D] sm:text-[47px] sm:leading-[53.11px]">
             What We Believe In
           </h2>
-          <div className="mt-10 grid grid-cols-1 gap-[30px] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-[30px] sm:grid-cols-2 lg:grid-cols-3">
             {BELIEFS.map((b) => (
               <div
                 key={b.title}
-                className="rounded-[16px] border border-[#E5E5DC] bg-[#F9F9F1] p-6"
+                className="rounded-[16px] border border-[#E5E5DC] bg-[#F9F9F1] p-7"
               >
-                <h3 className="font-heading text-[24px] font-medium leading-[30px] text-[#A3342D]">
+                <h3 className="whitespace-pre-line font-heading text-[26px] font-medium leading-[1.15] text-[#A3342D] md:text-[35px] md:leading-[40.25px]">
                   {b.title}
                 </h3>
-                <p className="mt-2 font-sans text-[16px] leading-[26px] text-[#86898C]">
+                <p className="mt-3 font-sans text-[16px] leading-[26px] text-[#86898C]">
                   {b.description}
                 </p>
               </div>
@@ -287,7 +308,80 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      <BookingCtaBanner />
+      {/* Pawparazzi Pet Store Section */}
+      <section className="bg-[#F9F9F1] py-[65px] lg:py-[100px]">
+        <div className="p6-section-px grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="font-heading text-[14px] font-medium uppercase tracking-[1px] text-[#A3342D]">
+              AT PAWPARAZZI PET STORE, WE GO BEYOND SELLING PRODUCTS.
+            </p>
+            <h1 className="mt-3 font-heading text-[36px] font-medium leading-[1.1] tracking-[-0.02em] text-[#A3342D] lg:text-[57px] lg:leading-[62.985px]">
+              Pawparazzi Pet Store
+            </h1>
+            <div className="mt-5 space-y-4 font-sans text-[16px] leading-[26px] text-[#86898C]">
+              <p>
+                We curate essentials we trust, safe treats, quality food,
+                thoughtful accessories, and indie homegrown brands that care
+                about what goes into your pet’s body and onto their skin.
+              </p>
+              <p>
+                We also focus on speedy deliveries and reliable availability,
+                because when your pet needs something, waiting isn’t an option.
+              </p>
+            </div>
+          </div>
+          <div className="overflow-hidden rounded-[16px] lg:col-span-6">
+            <img
+              src="/wp-content/uploads/2025/12/909294_906ee314a0914f7f829031e71ec5ce88mv2.avif"
+              alt="Pawparazzi Pet Store curated supplies"
+              className="aspect-[4/3] w-full rounded-[16px] object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* More Than Services, A Promise */}
+      <section className="bg-white py-[65px] lg:py-[100px]">
+        <div className="p6-section-px grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="overflow-hidden rounded-[16px] lg:col-span-5">
+            <img
+              src="/wp-content/uploads/2026/02/puppy-bath-1.avif"
+              alt="Puppy enjoying a gentle bath at Pawparazzi"
+              className="aspect-[4/5] w-full rounded-[16px] object-cover"
+            />
+          </div>
+          <div className="lg:col-span-7">
+            <h2 className="font-heading text-[31px] font-medium leading-[1.13] text-[#A3342D] sm:text-[47px] sm:leading-[53.11px]">
+              More Than Services, A Promise
+            </h2>
+            <p className="mt-4 font-sans text-[16px] leading-[26px] text-[#86898C]">
+              Pawparazzi is not just about grooming, spa, photography, or
+              shopping. It is about building a space where:
+            </p>
+            <ul className="mt-4 space-y-2.5 font-sans text-[16px] leading-[26px] text-black">
+              {[
+                "Pets feel calm",
+                "Pet parents feel confident",
+                "Memories are created",
+                "Health is supported",
+              ].map((item) => (
+                <li key={item} className="flex items-center gap-2.5">
+                  <Check className="h-4 w-4 shrink-0 text-[#A3342D]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 font-heading text-[18px] font-medium text-[#A3342D]">
+              And love is at the center of everything we do
+            </p>
+            <p className="mt-3 font-sans text-[16px] leading-[26px] text-[#86898C]">
+              When you walk into Pawparazzi, you are not entering a store or a
+              salon. You are stepping into a place built by pet parents, for
+              pet parents.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -3,24 +3,35 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
-import { BLOG_CATEGORIES, type BlogPost } from "@/data/blogs";
+import type { BlogPost } from "@/data/blogs";
 
 interface BlogExplorerProps {
   posts: BlogPost[];
   initialCategory?: string;
 }
 
+function formatLongDate(iso: string): string {
+  const parts = iso.split("-").map(Number);
+  if (parts.length !== 3) return iso;
+  const date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 export function BlogExplorer({ posts, initialCategory = "all" }: BlogExplorerProps) {
   const [query, setQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [visibleCount, setVisibleCount] = useState(6);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return posts.filter((post) => {
       const matchesCategory =
-        selectedCategory === "all" ||
-        post.categories.some((c) => c.slug === selectedCategory);
+        initialCategory === "all" ||
+        post.categories.some((c) => c.slug === initialCategory);
       const matchesQuery =
         !q ||
         post.title.toLowerCase().includes(q) ||
@@ -28,14 +39,14 @@ export function BlogExplorer({ posts, initialCategory = "all" }: BlogExplorerPro
         post.excerpt.toLowerCase().includes(q);
       return matchesCategory && matchesQuery;
     });
-  }, [posts, query, selectedCategory]);
+  }, [posts, query, initialCategory]);
 
   const visiblePosts = filtered.slice(0, visibleCount);
-  const recentPosts = posts.slice(0, 4);
+  const recentPosts = posts.slice(0, 2);
 
   return (
     <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
-      {/* Left 72%: 3-Col Square-Thumb Blog Grid + LOAD MORE Pill */}
+      {/* Left 72%: 3-Col Square-Thumb Blog Grid (No Category Pills) + LOAD MORE Pill */}
       <div className="w-full lg:w-[72%]">
         {visiblePosts.length === 0 ? (
           <div className="rounded-[12px] border border-[#E5E5DC] bg-[#F9F9F1] p-12 text-center">
@@ -44,13 +55,10 @@ export function BlogExplorer({ posts, initialCategory = "all" }: BlogExplorerPro
             </p>
             <button
               type="button"
-              onClick={() => {
-                setQuery("");
-                setSelectedCategory("all");
-              }}
+              onClick={() => setQuery("")}
               className="mt-4 rounded-[30px] bg-[#A3342D] px-6 py-2.5 font-heading text-[14px] font-medium text-white hover:bg-[#911B13]"
             >
-              Reset Filters
+              Reset Search
             </button>
           </div>
         ) : (
@@ -68,21 +76,10 @@ export function BlogExplorer({ posts, initialCategory = "all" }: BlogExplorerPro
                   />
                 </Link>
                 <div className="mt-3">
-                  <div className="flex flex-wrap items-center gap-2 text-[12px] font-medium text-[#A3342D]">
-                    {post.categories.map((cat) => (
-                      <Link
-                        key={cat.slug}
-                        href={`/category/${cat.slug}`}
-                        className="hover:underline"
-                      >
-                        {cat.name}
-                      </Link>
-                    ))}
-                  </div>
                   <Link href={`/${post.slug}`}>
-                    <h2 className="mt-1.5 font-heading text-[18px] font-medium leading-[24px] text-black transition-colors group-hover:text-[#A3342D]">
+                    <h5 className="font-heading text-[20px] font-medium leading-[26px] text-black transition-colors group-hover:text-[#A3342D]">
                       {post.title}
-                    </h2>
+                    </h5>
                   </Link>
                   <p className="mt-2 line-clamp-3 font-sans text-[14px] leading-[22px] text-[#86898C]">
                     {post.description || post.excerpt}
@@ -106,9 +103,11 @@ export function BlogExplorer({ posts, initialCategory = "all" }: BlogExplorerPro
         )}
       </div>
 
-      {/* Right 28%: Search Form, Categories & Recent Posts */}
+      {/* Right 28%: Search & 2 Recent Posts matching Original */}
       <aside className="w-full lg:w-[28%] lg:border-l lg:border-[#E5E7DE] lg:pl-[30px]">
-        {/* Search Form */}
+        <h3 className="mb-3 font-heading text-[19px] font-medium text-black">
+          Search
+        </h3>
         <form
           onSubmit={(e) => e.preventDefault()}
           className="flex items-center overflow-hidden rounded-[10px] border border-[#E5E7DE]"
@@ -133,52 +132,12 @@ export function BlogExplorer({ posts, initialCategory = "all" }: BlogExplorerPro
           </button>
         </form>
 
-        {/* Categories */}
-        <div className="mt-8">
-          <h3 className="font-heading text-[19px] font-medium text-black">
-            Categories
-          </h3>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedCategory("all");
-                setVisibleCount(6);
-              }}
-              className={`rounded-[30px] px-3.5 py-1 font-heading text-[13px] font-medium ${
-                selectedCategory === "all"
-                  ? "bg-[#A3342D] text-white"
-                  : "bg-[#F1E8DB] text-black hover:bg-[#A3342D] hover:text-white"
-              }`}
-            >
-              All ({posts.length})
-            </button>
-            {BLOG_CATEGORIES.map((cat) => (
-              <button
-                key={cat.slug}
-                type="button"
-                onClick={() => {
-                  setSelectedCategory(cat.slug);
-                  setVisibleCount(6);
-                }}
-                className={`rounded-[30px] px-3.5 py-1 font-heading text-[13px] font-medium ${
-                  selectedCategory === cat.slug
-                    ? "bg-[#A3342D] text-white"
-                    : "bg-[#F1E8DB] text-black hover:bg-[#A3342D] hover:text-white"
-                }`}
-              >
-                {cat.name}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Recent Posts (100x100px rounded thumbnails) */}
+        {/* Recent Posts (2 posts, 100x100 thumbs, uppercase category badge, formatted date) */}
         <div className="mt-8">
           <h3 className="font-heading text-[19px] font-medium text-black">
             Recent Posts
           </h3>
-          <div className="mt-4 space-y-4">
+          <div className="mt-4 space-y-5">
             {recentPosts.map((post) => (
               <Link
                 key={post.slug}
@@ -191,11 +150,16 @@ export function BlogExplorer({ posts, initialCategory = "all" }: BlogExplorerPro
                   className="h-[100px] w-[100px] shrink-0 rounded-[10px] bg-[#F1E8DB] object-cover"
                 />
                 <div className="min-w-0">
+                  {post.categories[0] && (
+                    <span className="mb-1 inline-block font-heading text-[11px] font-medium uppercase tracking-[1px] text-[#A3342D]">
+                      {post.categories[0].name}
+                    </span>
+                  )}
                   <p className="line-clamp-3 font-heading text-[15px] font-medium leading-[20px] text-black transition-colors group-hover:text-[#A3342D]">
                     {post.title}
                   </p>
                   <p className="mt-1 font-sans text-[12px] text-[#86898C]">
-                    {post.publishedAt}
+                    {formatLongDate(post.publishedAt)}
                   </p>
                 </div>
               </Link>

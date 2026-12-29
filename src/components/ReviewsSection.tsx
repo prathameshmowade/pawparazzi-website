@@ -10,26 +10,27 @@ interface ReviewsSectionProps {
 }
 
 export function ReviewsSection({
+  eyebrow,
   heading = "Loved by Hyderabad Pet Parents",
 }: ReviewsSectionProps) {
   const [startIdx, setStartIdx] = useState(0);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const total = GOOGLE_REVIEWS.length;
 
-  const visibleDesktop = [0, 1, 2].map(
+  const visibleDesktop = [0, 1, 2, 3].map(
     (offset) => GOOGLE_REVIEWS[(startIdx + offset) % total]
   );
 
   function renderCard(rev: (typeof GOOGLE_REVIEWS)[number]) {
-    const isLong = rev.text.length > 130;
+    const isLong = rev.text.length > 140;
     const isOpen = !!expanded[rev.author];
     const displayText =
-      isLong && !isOpen ? `${rev.text.slice(0, 130).trim()}...` : rev.text;
+      isLong && !isOpen ? `${rev.text.slice(0, 140).trim()}...` : rev.text;
 
     return (
       <article
         key={rev.author}
-        className="flex flex-col justify-between rounded-[12px] bg-white p-[20px] shadow-[1px_4px_10px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.05)] transition-transform duration-300 hover:-translate-y-0.5"
+        className="flex min-h-[234px] flex-col justify-between rounded-[12px] bg-white p-[18px] shadow-[1px_4px_10px_rgba(0,0,0,0.1),0_0_2px_rgba(0,0,0,0.05)] transition-transform duration-300 hover:-translate-y-0.5"
       >
         <div>
           <div className="flex items-start justify-between gap-2">
@@ -42,7 +43,7 @@ export function ReviewsSection({
                   {rev.author}
                 </p>
                 <p className="mt-0.5 font-sans text-[11px] text-[#86898C]">
-                  Google Review
+                  {rev.date}
                 </p>
               </div>
             </div>
@@ -87,7 +88,7 @@ export function ReviewsSection({
             </span>
           </div>
 
-          <p className="mt-3 font-sans text-[14px] leading-[22px] text-[#333333]">
+          <p className="mt-3 whitespace-pre-line font-sans text-[14px] leading-[22px] text-[#333333]">
             {displayText}
           </p>
         </div>
@@ -110,14 +111,19 @@ export function ReviewsSection({
   return (
     <section className="bg-white py-[50px] lg:py-[5vw]">
       <div className="p6-section-px">
+        {eyebrow && (
+          <h6 className="mb-3 text-center font-heading text-[13px] font-medium uppercase leading-[1em] tracking-[1px] text-[#A3342D] md:text-[14px]">
+            {eyebrow}
+          </h6>
+        )}
         <h2 className="mb-[30px] text-center font-heading text-[31px] font-medium leading-[1.13] text-[#A3342D] sm:mb-[40px] sm:text-[47px] sm:leading-[53.11px] xl:mb-[55px]">
           {heading}
         </h2>
 
         {/* Trustindex 2-Column Layout: Left Summary + Right Cards Carousel */}
-        <div className="flex flex-col items-center gap-8 xl:flex-row xl:items-center">
+        <div className="flex flex-col items-center gap-6 xl:flex-row xl:items-center">
           {/* Left Summary */}
-          <div className="flex shrink-0 flex-col items-center text-center xl:w-[190px]">
+          <div className="flex shrink-0 flex-col items-center text-center xl:w-[175px]">
             <p className="font-sans text-[24px] font-bold tracking-wide text-black">
               EXCELLENT
             </p>
@@ -141,7 +147,7 @@ export function ReviewsSection({
 
           {/* Right Carousel */}
           <div className="relative w-full flex-1">
-            <div className="hidden grid-cols-3 gap-5 xl:grid">
+            <div className="hidden grid-cols-4 gap-4 xl:grid">
               {visibleDesktop.map((rev) => renderCard(rev))}
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:hidden">

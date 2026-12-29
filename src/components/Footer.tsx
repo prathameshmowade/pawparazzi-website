@@ -5,7 +5,7 @@ import { LOCATIONS, SITE_INFO } from "@/data/site";
 export function Footer() {
   return (
     <footer className="bg-[#A3342D] pb-[54px] pt-[60px] text-white xl:pb-0 lg:pt-[100px]">
-      <div className="p6-section-px">
+      <div className="mx-auto max-w-[1290px] px-[20px] md:px-[70px] xl:px-[30px]">
         <div className="flex flex-col justify-between gap-12 lg:flex-row lg:gap-10">
           {/* Left Column: Brand Logo, Addresses, Social Circles */}
           <div className="w-full lg:w-[44%]">

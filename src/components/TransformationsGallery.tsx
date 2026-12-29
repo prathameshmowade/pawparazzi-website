@@ -1,15 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { TRANSFORMATION_IMAGES } from "@/data/site";
 
 interface TransformationsGalleryProps {
-  heading?: string;
+  eyebrow?: string;
+  heading?: ReactNode;
 }
 
 export function TransformationsGallery({
-  heading = "Real pets. Real transformations.",
+  eyebrow = "RESULTS & MOMENTS",
+  heading = (
+    <>
+      Real pets. Real
+      <br className="hidden xl:inline" /> transformations.
+    </>
+  ),
 }: TransformationsGalleryProps) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -39,7 +46,7 @@ export function TransformationsGallery({
     <section className="bg-white py-[50px] lg:py-[5vw]">
       <div className="p6-section-px text-center">
         <h2 className="mb-[10px] font-heading text-[13px] font-medium uppercase leading-[1em] tracking-[1px] text-[#A3342D] md:mb-[15px] md:text-[14px]">
-          RESULTS &amp; MOMENTS
+          {eyebrow}
         </h2>
         <h2 className="font-heading text-[31px] font-medium leading-[1.13] text-[#A3342D] sm:text-[47px] sm:leading-[53.11px]">
           {heading}

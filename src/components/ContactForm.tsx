@@ -63,7 +63,7 @@ export function ContactForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Enter your name "
-            className="w-full rounded-[10px] border border-[#EAEAEA] bg-transparent px-[14px] py-[13px] font-sans text-[15px] text-black outline-none placeholder:text-[#86898C] focus:border-[#A3342D]"
+            className="h-[49px] w-full rounded-[10px] border border-[#EAEAEA] bg-transparent px-[14px] py-[12px] font-sans text-[15px] text-black outline-none placeholder:text-[#86898C] focus:border-[#A3342D]"
           />
         </div>
 
@@ -82,7 +82,7 @@ export function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Enter your email "
-            className="w-full rounded-[10px] border border-[#EAEAEA] bg-transparent px-[14px] py-[13px] font-sans text-[15px] text-black outline-none placeholder:text-[#86898C] focus:border-[#A3342D]"
+            className="h-[49px] w-full rounded-[10px] border border-[#EAEAEA] bg-transparent px-[14px] py-[12px] font-sans text-[15px] text-black outline-none placeholder:text-[#86898C] focus:border-[#A3342D]"
           />
         </div>
       </div>
@@ -92,7 +92,7 @@ export function ContactForm() {
           htmlFor="mf-phone"
           className="mb-[10px] block font-sans text-[16px] font-normal text-black sm:text-[17px]"
         >
-          Phone <span className="text-red-600">*</span>
+          Phone
         </label>
         <input
           id="mf-phone"
@@ -102,7 +102,7 @@ export function ContactForm() {
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           placeholder="Enter your number "
-          className="w-full rounded-[10px] border border-[#EAEAEA] bg-transparent px-[14px] py-[13px] font-sans text-[15px] text-black outline-none placeholder:text-[#86898C] focus:border-[#A3342D]"
+          className="h-[49px] w-full rounded-[10px] border border-[#EAEAEA] bg-transparent px-[14px] py-[12px] font-sans text-[15px] text-black outline-none placeholder:text-[#86898C] focus:border-[#A3342D]"
         />
       </div>
 
