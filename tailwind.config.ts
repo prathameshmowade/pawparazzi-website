@@ -16,8 +16,8 @@ const config: Config = {
           "cream-soft": "#F9F9F1",
           peach: "#FBCBA4",
           border: "#E5E5DC",
-          muted: "#7A7A7A",
-          slate: "#54595F",
+          muted: "#86898C",
+          slate: "#86898C",
         },
       },
       fontFamily: {

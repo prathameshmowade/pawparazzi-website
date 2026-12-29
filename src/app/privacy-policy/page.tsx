@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-brand-cream-soft py-14 sm:py-20">
-      <div className="mx-auto max-w-[900px] rounded-3xl border border-brand-border bg-white p-8 shadow-sm sm:p-14">
-        <h1 className="font-heading text-3xl font-bold text-brand-primary sm:text-4xl">
-          Privacy Policy
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-brand-slate">
+    <div className="bg-white py-[65px] lg:py-[100px]">
+      <div className="mx-auto max-w-[900px] rounded-[16px] border border-[#E5E5DC] bg-white p-8 sm:p-14">
+        <p className="font-heading text-[13px] font-medium uppercase tracking-[1px] text-[#86898C]">
+          LAST UPDATED: AUGUST 17, 2026
+        </p>
+        <p className="mt-4 font-sans text-[16px] leading-[26px] text-[#86898C]">
           Pawparazzi (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;)
           respects your privacy and is committed to protecting the information
           you share with us. This Privacy Policy explains how we collect, use,
@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
           services.
         </p>
 
-        <div className="article-prose mt-8">
+        <div className="article-prose mt-8 [&_h2]:font-heading [&_h2]:text-[20px] [&_h2]:font-medium [&_h2]:text-[#2A1E1B]">
           <h2>Information We Collect</h2>
           <p>We may collect information that you provide directly to us when you:</p>
           <ul>

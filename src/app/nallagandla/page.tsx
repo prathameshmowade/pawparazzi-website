@@ -88,6 +88,7 @@ const DATA: LocationPageData = {
   reviewsHeading: "Trusted by Pet Parents Around Nallagandla & ORR",
   address: nallagandla.address,
   mapUrl: nallagandla.mapUrl,
+  heroImage: "/wp-content/uploads/2026/02/DSC08534-copy21-scaled.jpg",
 };
 
 export default function NallagandlaPage() {

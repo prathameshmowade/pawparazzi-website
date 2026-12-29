@@ -55,7 +55,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${kumbhSans.variable}`}>
-      <body className="flex min-h-screen flex-col bg-white text-black">
+      <body className="flex min-h-screen flex-col bg-white text-[#86898C]">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

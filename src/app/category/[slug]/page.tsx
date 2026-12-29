@@ -39,9 +39,9 @@ export default async function CategoryPage({
 
   return (
     <div>
-      <section className="bg-brand-cream py-14 sm:py-20">
-        <div className="mx-auto max-w-[1290px] px-4 sm:px-6 lg:px-10">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-primary">
+      <section className="bg-[#F1E8DB] py-14 sm:py-20">
+        <div className="p6-section-px">
+          <div className="flex items-center gap-2 font-heading text-[13px] font-medium uppercase tracking-[1px] text-[#A3342D]">
             <Link href="/" className="hover:underline">
               Home
             </Link>
@@ -52,17 +52,17 @@ export default async function CategoryPage({
             <span>/</span>
             <span>{category.name}</span>
           </div>
-          <h1 className="mt-3 font-heading text-4xl font-bold text-brand-primary sm:text-5xl">
+          <h1 className="mt-3 font-heading text-[36px] font-semibold leading-[1.1] text-[#A3342D] sm:text-[47px]">
             Category: {category.name}
           </h1>
-          <p className="mt-3 text-base text-neutral-800">
+          <p className="mt-3 font-sans text-[16px] text-black">
             Showing {categoryPosts.length} articles in {category.name}.
           </p>
         </div>
       </section>
 
-      <section className="bg-brand-cream-soft py-14 sm:py-20">
-        <div className="mx-auto max-w-[1290px] px-4 sm:px-6 lg:px-10">
+      <section className="bg-white py-14 sm:py-20">
+        <div className="p6-section-px">
           <BlogExplorer posts={BLOG_POSTS} initialCategory={slug} />
         </div>
       </section>

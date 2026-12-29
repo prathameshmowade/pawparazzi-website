@@ -9,6 +9,7 @@
   --brand-cream-soft: #F9F9F1;
   --brand-peach: #FBCBA4;
   --brand-border: #E5E5DC;
+  --brand-text: #86898C;
 }
 
 html {
@@ -17,8 +18,11 @@ html {
 
 body {
   background-color: #ffffff;
-  color: #000000;
+  color: #86898C;
   font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -26,7 +30,27 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-kumbh), system-ui, sans-serif;
 }
 
-/* Marquee animation for press strip */
+/* Standard page inner container matching p6ventures.com 12vw desktop / 30px mobile padding */
+.p6-section-px {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+@media (min-width: 768px) {
+  .p6-section-px {
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+}
+
+@media (min-width: 1280px) {
+  .p6-section-px {
+    padding-left: 12vw;
+    padding-right: 12vw;
+  }
+}
+
+/* Marquee animation for press strip & giant text banners */
 @keyframes marquee {
   0% {
     transform: translateX(0%);
@@ -39,11 +63,66 @@ h1, h2, h3, h4, h5, h6 {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 24s linear infinite;
+  animation: marquee 28s linear infinite;
 }
 
-.animate-marquee:hover {
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee-slow:hover {
   animation-play-state: paused;
+}
+
+/* Giant watermark marquee typography matching p6ventures.com */
+.p6-marquee-text {
+  font-family: var(--font-kumbh), system-ui, sans-serif;
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 0.8em;
+  letter-spacing: -0.03em;
+  color: rgba(229, 229, 220, 0.81);
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .p6-marquee-text {
+    font-size: 100px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .p6-marquee-text {
+    font-size: 157px;
+  }
+}
+
+/* Dotted leader line in Full Grooming price list */
+.p6-price-dots {
+  flex: 1 1 auto;
+  border-bottom: 2px dotted #0d0d0d;
+  margin: 0 8px 5px;
+}
+
+/* Corner ribbon badge on mobile pricing cards */
+.p6-corner-ribbon {
+  position: absolute;
+  top: 14px;
+  left: -34px;
+  width: 130px;
+  padding: 4px 0;
+  background-color: #FBCBA4;
+  color: #A3342D;
+  font-family: var(--font-kumbh), system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(-45deg);
 }
 
 /* Blog article HTML styling */

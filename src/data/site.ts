@@ -45,24 +45,22 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Services",
     href: "/services",
     children: [
-      { label: "All Services", href: "/services" },
       { label: "Pet Grooming", href: "/pet-grooming" },
       { label: "Pet Photography", href: "/pet-photography" },
     ],
   },
   {
     label: "Locations",
-    href: "/madhapur",
+    href: "#",
     children: [
       { label: "Madhapur", href: "/madhapur" },
       { label: "Nallagandla", href: "/nallagandla" },
-      { label: "Telangana", href: "/telangana" },
     ],
   },
   { label: "Blogs", href: "/blogs" },
   {
     label: "More",
-    href: "/about-us",
+    href: "#",
     children: [
       { label: "About Us", href: "/about-us" },
       { label: "Contact Us", href: "/contact-us" },
@@ -71,10 +69,10 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const PRESS_LOGOS = [
-  { src: "/wp-content/uploads/2026/03/vogue-1.png", alt: "Vogue" },
   { src: "/wp-content/uploads/2026/03/Mumbai-live-1.png", alt: "Mumbai Live" },
-  { src: "/wp-content/uploads/2026/03/Creator-comapnion-1.png", alt: "Creator Companion" },
-  { src: "/wp-content/uploads/2026/03/indian-express-1.png", alt: "Indian Express" },
+  { src: "/wp-content/uploads/2026/03/Creator-comapnion-1.png", alt: "Creature Companion" },
+  { src: "/wp-content/uploads/2026/03/indian-express-1.png", alt: "The New Indian Express" },
+  { src: "/wp-content/uploads/2026/03/vogue-1.png", alt: "Vogue India" },
 ];
 
 export const HOME_SERVICES = [
@@ -82,8 +80,11 @@ export const HOME_SERVICES = [
     number: "01",
     title: "Pet Grooming",
     href: "/pet-grooming",
+    paragraphs: [
+      "From basic hygiene grooming to full breed-specific styling, our experienced groomers take time to understand your pet’s temperament and coat type. We handle nervous pets gently, care for seniors with patience without rushing.",
+    ],
     description:
-      "From basic hygiene grooming to full breed-specific styling, our experienced groomers take time to understand your pet’s temperament and coat type. We handle every pet gently, keeping grooming calm and comfortable.",
+      "From basic hygiene grooming to full breed-specific styling, our experienced groomers take time to understand your pet’s temperament and coat type. We handle nervous pets gently, care for seniors with patience without rushing.",
     listTitle: "Includes:",
     items: [
       "Full-body bath with premium products",
@@ -98,8 +99,11 @@ export const HOME_SERVICES = [
     number: "02",
     title: "Professional Pet Photography.",
     href: "/pet-photography",
+    paragraphs: [
+      "Whether it’s a birthday, adoption anniversary, or “just because,” our pet photography service captures the relationship you share with your fur-baby through timeless portraiture that you’ll cherish forever.",
+    ],
     description:
-      "Whether it’s a birthday, adoption anniversary, or “just because,” our pet photography service captures the relationship you share with your fur-baby through calm, candid portraiture.",
+      "Whether it’s a birthday, adoption anniversary, or “just because,” our pet photography service captures the relationship you share with your fur-baby through timeless portraiture that you’ll cherish forever.",
     listTitle: "Photography Includes:",
     items: [
       "Studio & outdoor sessions",
@@ -113,9 +117,13 @@ export const HOME_SERVICES = [
   {
     number: "03",
     title: "Pet Retail.",
-    href: "/services",
+    href: "/pet-photography",
+    paragraphs: [
+      "At Pawparazzi, we bring together quality pet supplies thoughtfully selected for your pets’ health, comfort, and happiness. From nutritious pet food and treats to toys, accessories, grooming essentials, and wellness products, you’ll find everything your furry companion needs in one place.",
+      "From nutritious treats and stylish accessories to wellness must-haves, everything is selected to keep your pets happy and healthy, backed by speedy deliveries that make caring for them effortless. Quality, heart, and convenience, all in one place for your pet’s every need.",
+    ],
     description:
-      "At Pawparazzi, we bring together quality pet supplies thoughtfully selected for your pets’ health, comfort, and happiness. From nutritious treats and stylish accessories to wellness must-haves, everything is backed by speedy delivery across Hyderabad.",
+      "At Pawparazzi, we bring together quality pet supplies thoughtfully selected for your pets’ health, comfort, and happiness. From nutritious pet food and treats to toys, accessories, grooming essentials, and wellness products, you’ll find everything your furry companion needs in one place.",
     listTitle: "Store Includes:",
     items: [
       "Indie-homegrown pet brands",
@@ -130,11 +138,11 @@ export const HOME_SERVICES = [
 ];
 
 export const TRANSFORMATION_IMAGES = [
-  { src: "/wp-content/uploads/2026/02/KOM07849-copy1.jpg", alt: "Groomed pet transformation portrait" },
-  { src: "/wp-content/uploads/2026/02/KOM07729-copy1.jpg", alt: "Freshly styled dog after grooming spa" },
   { src: "/wp-content/uploads/2026/02/KOM075951.jpg", alt: "Happy groomed dog at Pawparazzi" },
   { src: "/wp-content/uploads/2026/02/BA-SPA000051-scaled.jpg", alt: "Before and after spa grooming transformation" },
   { src: "/wp-content/uploads/2026/02/BA-SPA000041-scaled.jpg", alt: "Dog coat transformation at Pawparazzi spa" },
+  { src: "/wp-content/uploads/2026/02/KOM07849-copy1.jpg", alt: "Groomed pet transformation portrait" },
+  { src: "/wp-content/uploads/2026/02/KOM07729-copy1.jpg", alt: "Freshly styled dog after grooming spa" },
 ];
 
 export const STEPS_3 = [
@@ -144,24 +152,24 @@ export const STEPS_3 = [
   },
   {
     step: "Step 2 – Relax",
-    description: "Drop off your fur-baby and watch your pet’s grooming live on our screen through CCTV.",
+    description: "Give us and watch your pet’s grooming live on our screen through CCTV.",
   },
   {
     step: "Step 3 – Go Home Happy",
-    description: "Go home with your groomed pet and a few curated products for them.",
+    description: "Go home with your groomed pet and a few products for them.",
   },
 ];
 
 export const TEAM_MEMBERS = [
   {
     name: "Pratap",
-    role: "Husband founder & lifelong animal lover",
+    role: "Husband founders & lifelong animal lover",
     bio: "Leads Pawparazzi with gentleness, patience, and deep care for every pet, especially anxious, senior, and rescue pets.",
     image: "/wp-content/uploads/2026/02/P6-Ventures-—-more-than-a-family-business.We-call-ourselves-P6-not-just-because-of-the-names-beh.jpg",
   },
   {
     name: "Poonam",
-    role: "Wife founder & lifelong animal lover",
+    role: "Wife founders & lifelong animal lover",
     bio: "Co-leads Pawparazzi with gentleness, patience, and deep care for every pet, ensuring every studio feels like home.",
     image: "/wp-content/uploads/2026/02/P6-Ventures-—-more-than-a-family-business.We-call-ourselves-P6-not-just-because-of-the-names-beh1.jpg",
   },
@@ -173,7 +181,7 @@ export const TEAM_MEMBERS = [
   },
   {
     name: "Prajwal",
-    role: "Co-Founder & Pet Care Lead",
+    role: "CEO – Chief Everything Officer",
     bio: "Oversees operations, retail curation, and seamless guest experiences across Hyderabad.",
     image: "/wp-content/uploads/2026/02/P6-Ventures-—-more-than-a-family-business.We-call-ourselves-P6-not-just-because-of-the-names-beh3.jpg",
   },
@@ -205,7 +213,7 @@ export const WHY_PAWPARAZZI = [
   {
     title: "Pre-Groom Comfort Check",
     description:
-      "Before grooming, we learn about your pet’s comfort and past visits. This helps us provide care that suits their mood.",
+      "Before grooming, we learn about pet’s comfort and past visits. This helps us provide pet care that suits their mood.",
   },
   {
     title: "Clear, Transparent Process",
@@ -224,6 +232,23 @@ export const WHY_PAWPARAZZI = [
   },
 ];
 
+export const FULL_GROOMING_CARD_HEADER_ITEMS = [
+  "Eyes, Ears & Teeth Cleaning",
+  "De Shedding",
+  "Nail Clipping",
+  "Bath (Deep Cleansing)",
+  "Conditioning",
+  "Blow Drying",
+  "Sanitary Trim",
+];
+
+export const FULL_GROOMING_CARD_PRICES = [
+  { size: "Small (0 to 15 Kgs)", price: "₹2000", detail: "(₹1500 X 5)" },
+  { size: "Medium (15 to 40 Kgs)", price: "₹2300", detail: "(₹1700 X 5)" },
+  { size: "Large (40 to 60 Kgs)", price: "₹2700", detail: "(₹2000 X 5)" },
+  { size: "Extra Large (6 Kgs & above)", price: "₹3000", detail: "(₹2250 X 5)" },
+];
+
 export const FULL_GROOMING_INCLUDES = [
   "Eyes, ears, and teeth cleaning",
   "De-shedding",
@@ -235,10 +260,10 @@ export const FULL_GROOMING_INCLUDES = [
 ];
 
 export const SINGLE_SESSION_PACKAGES = [
-  { size: "Small", weight: "0 to 15 kgs", price: "₹ 2,000" },
-  { size: "Medium", weight: "15 to 40 kgs", price: "₹ 2,350" },
-  { size: "Large", weight: "40 to 60 kgs", price: "₹ 2,700" },
-  { size: "Extra Large", weight: "60 kgs and above", price: "₹ 3,000" },
+  { size: "Small", mobileRange: "0 to 15 Kgs", weight: "0 TO 15 KGS", price: "₹ 2000" },
+  { size: "Medium", mobileRange: "15 to 40 Kgs", weight: "15 TO 40 KGS", price: "₹ 2350" },
+  { size: "Large", mobileRange: "40 to 60 Kgs", weight: "40 TO 60 KGS", price: "₹ 2700" },
+  { size: "Extra Large", mobileRange: "60 Kgs & above", weight: "60 KGS AND ABOVE", price: "₹ 3000" },
 ];
 
 export const TEN_SESSION_PACKAGES = [
@@ -263,7 +288,7 @@ export const OTHER_SERVICES = [
   {
     service: "Hair Cut & Styling",
     included: "For long coat dogs. Bath and blow-dry included.",
-    price: "₹ 1,350/-",
+    price: "₹ 1350/-",
   },
   {
     service: "Sanitary Trim",
@@ -271,19 +296,19 @@ export const OTHER_SERVICES = [
     price: "₹ 500/-",
   },
   {
-    service: "Hygiene Clean-Up (Quick Service 1)",
+    service: "Quick service 1",
     included: "Cleaning ears, eyes, teeth & nail clipping",
     price: "₹ 400/-",
   },
   {
-    service: "Face Trim & Hygiene (Quick Service 2)",
+    service: "Quick service 2",
     included: "Cleaning ears, eyes, teeth wipes, face trim & nail clipping",
-    price: "₹ 1,000/-",
+    price: "₹ 1000/-",
   },
   {
-    service: "Sanitary & Hygiene (Quick Service 3)",
+    service: "Quick service 3",
     included: "Cleaning ears, eyes, teeth wipes, nail clipping & sanitary trim",
-    price: "₹ 1,000/-",
+    price: "₹ 1000/-",
   },
 ];
 
